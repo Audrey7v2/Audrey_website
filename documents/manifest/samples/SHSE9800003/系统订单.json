@@ -1,0 +1,44 @@
+{
+  "order_number": "SHSE9800003",
+  "order_id": "3203ff9b-b325-573d-a7df-799c38742502",
+  "original_source_id": 9800003,
+  "mbl_number": "CHN9800003",
+  "vessel": "DEMO PACIFIC 3",
+  "voyage": "8D03E",
+  "origin": "SHANGHAI",
+  "destination": "PUERTO CABELLO",
+  "etd": "2027-06-02T09:00:00Z",
+  "cutoff": "2027-05-21T07:00:00Z",
+  "created_at": "2027-05-12T06:05:53Z",
+  "customer": {
+    "schema_version": "1",
+    "id": "C3",
+    "name": "澜湾样例物流3部",
+    "department": null
+  },
+  "operators": [
+    {
+      "schema_version": "1",
+      "id": "P30",
+      "name": "contact301",
+      "department": null
+    }
+  ],
+  "route": {
+    "schema_version": "1",
+    "id": "route3",
+    "name": "上海出口",
+    "department": null
+  },
+  "carrier": {
+    "schema_version": "1",
+    "id": "carrier3",
+    "name": "CMA",
+    "department": null
+  },
+  "contacts": [
+    "contact302@example.invalid"
+  ],
+  "nodes": null,
+  "simulation": true
+}

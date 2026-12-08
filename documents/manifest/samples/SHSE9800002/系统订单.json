@@ -1,0 +1,44 @@
+{
+  "order_number": "SHSE9800002",
+  "order_id": "fa38d39c-aec4-5b4b-add6-ac1be6aac60e",
+  "original_source_id": 9800002,
+  "mbl_number": "CHN9800002",
+  "vessel": "DEMO PACIFIC 2",
+  "voyage": "8D02E",
+  "origin": "SHANGHAI",
+  "destination": "LA GUAIRA",
+  "etd": "2027-07-26T05:00:00Z",
+  "cutoff": "2027-07-23T01:00:00Z",
+  "created_at": "2027-07-07T07:39:17Z",
+  "customer": {
+    "schema_version": "1",
+    "id": "C2",
+    "name": "澜湾样例物流2部",
+    "department": null
+  },
+  "operators": [
+    {
+      "schema_version": "1",
+      "id": "P20",
+      "name": "contact202",
+      "department": null
+    }
+  ],
+  "route": {
+    "schema_version": "1",
+    "id": "route2",
+    "name": "上海出口",
+    "department": null
+  },
+  "carrier": {
+    "schema_version": "1",
+    "id": "carrier2",
+    "name": "CMA",
+    "department": null
+  },
+  "contacts": [
+    "contact203@example.invalid"
+  ],
+  "nodes": null,
+  "simulation": true
+}

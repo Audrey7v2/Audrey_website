@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>深圳预配业务流程</title><style>body{margin:12px;text-align:center;font:16px system-ui}svg{max-width:100%;height:auto}</style><pre class="mermaid">flowchart TD
+    A([深圳订单进入预配处理]) --> B["读取订单字段、SO 清单、托书、BC 和岗位人员"]
+    B --> C["选择本轮原件&lt;br/>按订单选托书，按每个 SO 匹配 BC，取最新版本"]
+    C --> D["逐个 SO 核对系统订单、托书和 BC&lt;br/>比较港口、船期、箱型箱量等字段"]
+    D --> E["按工作号检索公邮&lt;br/>如有本票 SO 的船期或截点变更，结合邮件复核对应字段"]
+    E --> F{"本票还有待核实的差异或缺项吗？"}
+
+    F -->|有| G["列出具体差异和责任岗位&lt;br/>系统与托书不同找销售，两者一致但 BC 不同找订舱&lt;br/>缺少原件或变更记录冲突，由客服或操作核实"]
+    G --> H["业务人员核实差异字段&lt;br/>明确本票采用的值，或补齐缺少的资料"]
+    H -. 带回确认结果，复核本票剩余差异 .-> F
+
+    F -->|已核清| I["沿用本轮公邮检索结果定位原邮件&lt;br/>取主题匹配工作号、收发或抄送含外部地址的最新邮件"]
+    I --> J["处理对客 SO 附件，验证处理件"]
+    J --> K{"附件验证通过？"}
+    K -->|否| L["客服或操作对照原件修正处理件"]
+    L -->|重新验证| J
+    K -->|是| M{"已找到原邮件且能确定收件人？"}
+
+    M -->|否| N["保留已完成的附件和可生成的正文&lt;br/>缺原邮件时，本地保存给客服、操作的提醒"]
+    M -->|是| O["组装并在本地保存完整 ai预配邮件&lt;br/>确定收抄送人和主题，按本票核对结果及适用指南&lt;br/>生成正文，附上已验证的对客 SO"]
+    O -->|业务系统的发送预配节点已完成| P["匹配人工实际发出的预配邮件&lt;br/>比较收件人、抄送人、主题、正文和附件"]
+
+    classDef manual fill:#fff2df,stroke:#bd8743,color:#563c20
+    classDef done fill:#e6f3ed,stroke:#528c73,color:#214e3a
+    class G,H,L,N manual
+    class O,P done
+</pre><script src="../clawmind/_shared/js/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true,theme:'neutral'})</script></html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>履约助手 · 模拟对话</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f7;color:#203337;font:16px/1.65 system-ui,sans-serif}header{background:white;border-bottom:1px solid #d2dedf;padding:16px 5%;display:flex;align-items:baseline;justify-content:space-between;gap:12px}h1{font-size:21px;margin:0}small,label{color:#496564;font-size:14px}main{max-width:800px;margin:auto;padding:22px 5%}nav,#actions{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;font-size:15px;cursor:pointer;background:white;border:1px solid #aabfbd;color:#254b4c;border-radius:5px;padding:7px 13px;text-align:left}button:hover,button[aria-pressed=true]{background:#245657;color:white}#log{padding:16px 0}article{margin:12px 0;max-width:95%}p{margin:4px 0;background:white;border:1px solid #d2dedf;padding:12px 15px;border-radius:6px;width:fit-content}.user{text-align:right;margin-left:auto}.user p{margin-left:auto;background:#deedeb}table{border-collapse:collapse;background:white;width:100%;margin-top:6px;font-size:14px}td,th{text-align:left;border-bottom:1px solid #cddcdb;padding:7px}th{color:#315455}
+
+body{height:100vh;height:100dvh;display:flex;flex-direction:column;background:#fafbfb}
+header{padding:12px max(18px,4%)}main{flex:1;min-height:0;width:min(100%,800px);padding:0 16px max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column}
+#log{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+#actions{gap:6px;margin:8px 0;flex-wrap:nowrap;overflow-x:auto}#actions button{white-space:nowrap;font-size:13px}
+form{display:flex;align-items:flex-end;gap:8px;background:white;border:1px solid #aabfbd;border-radius:8px;padding:10px;box-shadow:0 2px 8px #2033370c}
+form:focus-within{border-color:#397779}textarea{flex:1;min-width:0;border:0;resize:none;outline:none;font:inherit;color:inherit;padding:4px}
+form button{background:#245657;color:white}form button:disabled{opacity:.45;cursor:default}
+article p{white-space:pre-wrap;overflow-wrap:anywhere}
+</style></head><body><header><h1>履约助手</h1><small>模拟对话 · 虚构订单</small></header><main><div id="log" role="log" aria-label="对话记录"></div><div id="actions" aria-label="建议问题"></div><form><textarea rows="2" id="question" aria-label="给履约助手发消息" placeholder="给 @履约助手 发消息…"></textarea><button disabled>发送</button></form></main>
+<script>
+const cases = [
+ {name:'截单与晚截',question:'帮我看下 DEMO-01，今天几点截单？',reply:'这票对客截单时间是 12 月 9 日 16:00（北京时间）。',choices:[['客户晚一个小时给资料，来得及吗？','按这票的演示渠道规则，可以申请延至 17:00。目前还没有船司批准记录，请先按 16:00 提醒客户。'],['那我怎么回客户？','可以这样回：“这票今天下午 4 点截单。您预计 5 点给资料的话，我先帮您申请晚截，收到船司确认后再回复您。”']]},
+ {name:'多票船期',question:'DEMO-01、02、03 都去汉堡，哪票先到？',reply:'已更新预计到港时间的两票中，DEMO-02 最早。DEMO-03 的船期还待确认。',rows:[['订单','预计到港（当地日期）'],['DEMO-01','12 月 18 日'],['DEMO-02','12 月 16 日'],['DEMO-03','待更新']],choices:[['这两票差几天？','按汉堡当地日期计算，DEMO-02 比 DEMO-01 预计早到 2 天。']]},
+ {name:'修改交付日期',question:'把 DEMO-01 的预期交付日期改到 12 月 21 日。',reply:'请确认这次修改。订单 DEMO-01，预期交付日期从 12 月 20 日改为 12 月 21 日。',alternatives:true,choices:[['确认修改','已更新演示订单 DEMO-01。重新查询后，预期交付日期为 12 月 21 日。'],['先不改了','已取消。DEMO-01 的预期交付日期仍为 12 月 20 日。']]}
+];
+const selector=document.querySelector('#question'), log=document.querySelector('#log'), actions=document.querySelector('#actions');
+function message(user,text){
+ const row=document.createElement('article');row.className=user?'user':'assistant';
+ const label=document.createElement('small');label.textContent=user?'业务员':'履约助手';
+ const body=document.createElement('p');body.textContent=text;row.append(label,body);log.append(row);
+}
+function button(parent,text,action){const b=document.createElement('button');b.textContent=text;b.onclick=action;parent.append(b);return b}
+const send=document.querySelector('form button');
+const normalize=text=>text.replace(/@履约助手|[\s，。？！、,.?!]/g,'').toLowerCase();
+let options=[];
+function suggest(){
+ actions.replaceChildren();
+ const entries=options.length?options.map(([q])=>[q,q]):cases.map(s=>[s.name,s.question]);
+ for(const [label,text] of entries)button(actions,label,()=>{selector.value=text;selector.focus();send.disabled=false});
+}
+function submit(event){
+ event.preventDefault();
+ const text=selector.value.trim();
+ if(!text)return;
+ const key=normalize(text);
+ const follow=options.find(([q])=>normalize(q)===key);
+ const scene=cases.find(s=>normalize(s.question)===key||normalize(s.name)===key)
+   || (/^(?:帮我查下|帮我看下|请问)?(?:demo-01|这票|今天)*(?:几点截单|截单时间)(?:是什么|是多少|是几点)?$/i.test(key)&&cases[0]);
+ message(true,text);
+ if(follow){
+   message(false,follow[1]);
+   options=follow===cases[0].choices[0]?[cases[0].choices[1]]:[];
+ }else if(scene){
+   message(false,scene.reply);
+   if(scene.rows){
+     const table=document.createElement('table');
+     scene.rows.forEach((cells,i)=>{const row=table.insertRow();for(const value of cells){const cell=document.createElement(i?'td':'th');cell.textContent=value;row.append(cell)}});
+     log.lastChild.append(table);
+   }
+   options=scene.alternatives?scene.choices:scene.choices.slice(0,1);
+ }else{
+   message(false,options.length?'这轮可以继续问：“'+options[0][0]+'”':'这组虚构订单可以演示查截单、比船期和修改交付日期。你想试哪一个？');
+ }
+ selector.value='';send.disabled=true;suggest();log.scrollTop=log.scrollHeight;selector.focus();
+}
+selector.oninput=()=>{send.disabled=!selector.value.trim()};
+selector.onkeydown=event=>{
+ if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing&&event.keyCode!==229){event.preventDefault();selector.form.requestSubmit()}
+};
+selector.form.onsubmit=submit;
+message(false,'想查哪票订单？');
+suggest();
+</script></body></html>

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>截单自动化产品需求文档 V1.0</title><style>
+    :root {
+      --primary: #4a6cf7;
+      --primary-light: #6b8aff;
+      --primary-dark: #3a56d4;
+      --bg: #f0f3fa;
+      --card: #ffffff;
+      --ink: #1e293b;
+      --muted: #94a3b8;
+      --border: #e2e8f0;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --info: #3b82f6;
+      --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      --font-mono: 'Cascadia Code', 'Fira Code', 'Source Code Pro', Consolas, monospace;
+      --radius: 12px;
+      --shadow: 0 2px 8px rgba(74, 108, 247, 0.08);
+      --shadow-hover: 0 4px 16px rgba(74, 108, 247, 0.15);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+
+    /* === Layout === */
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* === TOC Sidebar === */
+    .toc-sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 260px;
+      height: 100vh;
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 24px 0;
+      z-index: 100;
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+    }
+    .toc-sidebar .toc-logo {
+      padding: 0 20px 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .toc-sidebar .toc-logo h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+    .toc-sidebar .toc-logo span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .toc-sidebar nav {
+      padding: 0 12px;
+    }
+    .toc-sidebar nav a {
+      display: block;
+      padding: 6px 12px;
+      font-size: 13px;
+      color: var(--ink);
+      text-decoration: none;
+      border-radius: 6px;
+      transition: all 0.2s;
+      line-height: 1.5;
+    }
+    .toc-sidebar nav a:hover {
+      background: #f0f3fa;
+      color: var(--primary);
+    }
+    .toc-sidebar nav a.active {
+      background: rgba(74, 108, 247, 0.1);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .toc-sidebar nav a .toc-num {
+      color: var(--muted);
+      margin-right: 6px;
+      font-size: 12px;
+    }
+
+    /* === Main Content === */
+    .main-content {
+      margin-left: 260px;
+      flex: 1;
+      padding: 40px 48px 80px;
+      max-width: 960px;
+    }
+
+    /* === Header === */
+    .doc-header {
+      text-align: center;
+      margin-bottom: 48px;
+      padding: 48px 32px;
+      background: linear-gradient(135deg, #4a6cf7 0%, #6366f1 50%, #8b5cf6 100%);
+      border-radius: var(--radius);
+      color: #fff;
+      box-shadow: 0 8px 32px rgba(74, 108, 247, 0.25);
+    }
+    .doc-header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+    .doc-header .subtitle {
+      font-size: 15px;
+      opacity: 0.85;
+    }
+    .doc-header .meta {
+      margin-top: 16px;
+      font-size: 12px;
+      opacity: 0.7;
+    }
+
+    /* === Section === */
+    .section {
+      margin-bottom: 40px;
+    }
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid rgba(74, 108, 247, 0.15);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .sub-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 24px 0 12px;
+    }
+    
+.main-content{min-width:0}.table-card{overflow-x:auto;background:white;border-radius:10px;margin:16px 0;box-shadow:var(--shadow)}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:13px 15px;vertical-align:top;border-bottom:1px solid var(--border)}th{background:#eaf0ff;color:#354d9e}td:first-child{font-weight:600;min-width:6em}p{margin:14px 0}.flow{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);margin:18px 0;gap:13px}.flow li{position:relative;background:white;border-top:3px solid var(--primary);padding:12px;box-shadow:var(--shadow)}.flow li+li:before{content:'›';position:absolute;left:-11px;top:12px;color:var(--primary)}.flow span{display:block;font-size:13px;margin-top:8px}.mobile{display:none}a{color:var(--primary-dark)}.toc-logo a{font-size:13px}
+@media(max-width:800px){html{scroll-padding-top:65px}.layout{display:block}.toc-sidebar{display:none}.main-content{margin:0;padding:16px}.mobile{display:block;position:sticky;top:0;background:white;padding:10px 16px;z-index:3}.mobile nav{max-height:65vh;overflow:auto}.mobile a{display:block;padding:5px}.mobile span{margin-right:12px}.doc-header{padding:28px 10px;margin-bottom:28px}.doc-header h1{font-size:23px}.flow{grid-template-columns:1fr}.flow li+li:before{content:'↓';top:-17px;left:12px}th,td{padding:9px}.section-title{font-size:19px}}
+</style></head><body><details class="mobile"><summary>章节目录</summary><nav><a href="#ch1"><span class="toc-num">01</span>修订记录</a>
+<a href="#ch2"><span class="toc-num">02</span>需求背景与人工流程</a>
+<a href="#ch3"><span class="toc-num">03</span>自动处理边界与风险判断</a>
+<a href="#ch4"><span class="toc-num">04</span>需求列表与首期范围</a>
+<a href="#ch5"><span class="toc-num">05</span>功能需求详述</a>
+<a href="#ch6"><span class="toc-num">06</span>评测集与禁止上线条件</a>
+<a href="#ch7"><span class="toc-num">07</span>异常处理与人工接手</a>
+<a href="#ch8"><span class="toc-num">08</span>成本与业务可行性</a>
+<a href="#ch9"><span class="toc-num">09</span>非功能需求</a>
+<a href="#ch10"><span class="toc-num">10</span>反馈收集与规则改进</a>
+<a href="#ch11"><span class="toc-num">11</span>数据权限与合规</a>
+<a href="#ch12"><span class="toc-num">12</span>试点与上线计划</a>
+<a href="#ch13"><span class="toc-num">13</span>持续运营指标</a>
+<a href="#ch14"><span class="toc-num">14</span>相关方需求</a>
+<a href="#ch15"><span class="toc-num">15</span>预期时间计划</a>
+<a href="#ch16"><span class="toc-num">16</span>附录 · OMS 字段范围与后续规划</a></nav></details><div class="layout"><aside class="toc-sidebar"><div class="toc-logo"><h2>截单自动化 PRD</h2><a href="../../manifest-overview.html#prd">返回截单项目总览</a></div><nav><a href="#ch1"><span class="toc-num">01</span>修订记录</a>
+<a href="#ch2"><span class="toc-num">02</span>需求背景与人工流程</a>
+<a href="#ch3"><span class="toc-num">03</span>自动处理边界与风险判断</a>
+<a href="#ch4"><span class="toc-num">04</span>需求列表与首期范围</a>
+<a href="#ch5"><span class="toc-num">05</span>功能需求详述</a>
+<a href="#ch6"><span class="toc-num">06</span>评测集与禁止上线条件</a>
+<a href="#ch7"><span class="toc-num">07</span>异常处理与人工接手</a>
+<a href="#ch8"><span class="toc-num">08</span>成本与业务可行性</a>
+<a href="#ch9"><span class="toc-num">09</span>非功能需求</a>
+<a href="#ch10"><span class="toc-num">10</span>反馈收集与规则改进</a>
+<a href="#ch11"><span class="toc-num">11</span>数据权限与合规</a>
+<a href="#ch12"><span class="toc-num">12</span>试点与上线计划</a>
+<a href="#ch13"><span class="toc-num">13</span>持续运营指标</a>
+<a href="#ch14"><span class="toc-num">14</span>相关方需求</a>
+<a href="#ch15"><span class="toc-num">15</span>预期时间计划</a>
+<a href="#ch16"><span class="toc-num">16</span>附录 · OMS 字段范围与后续规划</a></nav></aside>
+<main class="main-content"><header class="doc-header"><h1>截单自动化产品需求文档</h1><div class="subtitle">一期需求 · 上海与深圳 · M 单与 VGM</div><div class="meta">一期评审稿　|　2026.12.03</div><p>一期首先验证一件事：资料齐全的票能否少做一次人工核录，有疑点的票能否让单证直接处理具体字段。上海先验证填报保存，深圳先核对适用条件。</p></header>
+<section class="section" id="ch1"><h2 class="section-title"><span class="num">01</span>修订记录</h2>
+<div class="table-card"><table><thead><tr><th>日期</th><th>版本</th><th>评审重点</th></tr></thead><tbody><tr><td>2026.12.03</td><td>V1.1</td><td>上海试点与深圳适配；按人工投入、覆盖票量及错误后果决定是否扩面。</td></tr><tr><td>2026.12.02</td><td>V1.0</td><td>梳理冲突确认、格式件审发和客户确认后的提交条件。</td></tr></tbody></table></div><p>研发测试单只填报保存并生成可查看正文。后文的审发、客户确认和最终提交属于业务蓝图，分别验收。</p></section>
+<section class="section" id="ch2"><h2 class="section-title"><span class="num">02</span>需求背景与人工流程</h2>
+<p>单证每天面对的是一批处于不同进度的订单。有的还在等客户资料，有的已经收齐，有的刚录完又来了修改稿。单证要逐票查系统、翻公邮，负责人还要从这批订单里找出漏单和卡点。每票省下的一次查找、核对或录入，都可以按实际覆盖票量测算。</p><h3 id="example-a17" class="sub-title">示例单 A17 · 下午的来信该不该用？</h3><p>09:10 客户发来 M 单和重量资料，写明“提单上请勿显示 HS 编码”。14:20 同一邮件链又收到“请问资料收到了吗？”单证打开后面一封，仍要回到上午的附件确认本轮依据。以下订单、邮件和处理结果均为虚构示例。</p><ol class="flow"><li><b>确定订单</b><span>查订单当前节点和所属业务范围。</span></li><li><b>选取资料</b><span>按订单号查公邮，核对来件时间、正文及 M 单附件。</span></li><li><b>核对字段</b><span>对照订单、附件与客户特别要求，标出冲突和缺项。</span></li><li><b>填报保存</b><span>分别打开 M 单、VGM，按规则录入并查看各自保存结果。</span></li><li><b>交接结果</b><span>整理修改意见、请客户核对 M 单格式件，确认后由单证完成提交。</span></li></ol><p><b>为什么先做到填报保存？</b> 只帮单证找到邮件，她仍要逐箱抄录；直接把流程延伸到对客发送，又会引入收件人、附件版本和客户等待时间。先在同一批上海订单上计时，比较人工处理与系统辅助下查信、核对、录入、纠错各花多少分钟。如果录入省下的时间被逐字段复核吃掉，优先改进证据展示和异常定位，再考虑延长流程。</p></section>
+<section class="section" id="ch3"><h2 class="section-title"><span class="num">03</span>自动处理边界与风险判断</h2>
+<h3 class="sub-title">一票需要作出三个决定</h3><p><b>这轮用什么资料？</b> 程序按范围取候选并固定版本，模型辨认正文、引用历史和附件中的具体指令，保留原文位置。<b>能走到哪一步？</b> 程序按确认规则做范围匹配、单位转换、冲突校验，分别记录 M 单和 VGM 结果。<b>谁来解决剩下的问题？</b> 单证查看冲突值和两处出处，处理需要业务裁决的事项；维护人员处理接口故障。</p><p><b>待用实单核实的边界。</b> 假设 A17 下午改为“沿用上午附件，但请隐藏 HS 编码”，附件版本和字段指令会来自两封邮件。上海、深圳分别找同类样本，请单证标出本轮有效依据；规则确认前，将此类分歧交给人工判断。</p>
+<div class="table-card"><table><thead><tr><th>业务判断</th><th>系统处理</th><th>下一步</th></tr></thead><tbody><tr><td>已有人工 M 单，或客户明确要求拆单、并单</td><td>保留原单与判断出处，跳过自动录入</td><td>人工接管</td></tr>
+<tr><td>客户附件写 120 箱，OMS 订单写 100 箱</td><td>同时展示两处原值，暂缓本轮录入</td><td>生成冲突确认草稿，单证审发</td></tr>
+<tr><td>单位或字符格式可确定转换</td><td>保留原值、单位及转换依据</td><td>采用规范值继续校验</td></tr>
+<tr><td>校验发现系统配置异常</td><td>记录接口报错，定位内部修正项</td><td>单证内部处理</td></tr>
+<tr><td>客户确认的 PDF 与当前保存版本一致</td><td>开放人工确认提交入口</td><td>单证点击后记录 OMS 提交回执</td></tr>
+<tr><td>确认后字段发生修改</td><td>撤销原版提交资格，重新生成格式件</td><td>等待客户确认新版</td></tr></tbody></table></div></section>
+<section class="section" id="ch4"><h2 class="section-title"><span class="num">04</span>需求列表与首期范围</h2>
+<h3 class="sub-title">上海先验证，深圳做适配评审</h3><p><b>上海。</b> 已明确 EMC 上海南美范围和 CMA CGM LIBERTY 范围。两组分别匹配分公司、船司及截单日期窗口，使用上海公邮。先用选定历史订单和绑定测试单检验选信、字段理解及分项保存。</p><p><b>深圳。</b> 历史参考为深圳 EMC 南美西／墨西哥订单及华南公邮 SI 资料。先请单证用相应旧单指出采用哪份 SI、件重尺如何对应到箱、VGM 办理责任依据在哪。记录与上海的共用判断和本地差异，待深圳范围及规则确认后再安排运行验收。</p><h3 class="sub-title">业务蓝图与交付顺序</h3><p>先验证 R01 至 R05，并将校验发现的问题交给单证复核。R06 至 R08 描述后续从校验到客户确认的完整衔接。</p><div class="table-card"><table><thead><tr><th>需求</th><th>处理规则</th><th>交付给下一步</th></tr></thead><tbody><tr><td>R01 公邮提取</td><td>从该范围配置的公邮按订单号或 M 单号定位候选，读取 OMS 订单与留言板</td><td>本票最新合格原件、附件版本和订单快照</td></tr>
+<tr><td>R02 邮件识别</td><td>区分新指令与引用历史，判定拆并单、附件类型、显示要求及 VGM 办理责任</td><td>每项判断关联原文，人工接管项带原因</td></tr>
+<tr><td>R03 生成字段包</td><td>拆解收发通，按箱绑定件重尺和 VGM，转换单位，匹配口岸、船司规则</td><td>字段、原值、采用值、箱归属及来源</td></tr>
+<tr><td>R04 冲突校验</td><td>比对资料与 OMS，也核对正文与附件之间的矛盾</td><td>无冲突进入录入；冲突生成确认草稿</td></tr>
+<tr><td>R05 系统录入</td><td>无人工单时建单并填报；我方办理勾选创建／同步至 VGM，客户自办勾选隐藏并不提交 VGM</td><td>保存业务回执及 M、VGM 分项结果</td></tr>
+<tr><td>R06 接口校验与调整</td><td>保存后执行 OMS 校验及专项规则，区分格式调整、内部错误与客户缺项</td><td>校验结果及一次汇总的修改意见</td></tr>
+<tr><td>R07 生成对客草稿</td><td>按情境准备冲突确认、修改意见或附最新版 M 单 PDF 的确认稿</td><td>单证审发记录，客户补充后回到选信</td></tr>
+<tr><td>R08 最终提交</td><td>客户明确确认，核对确认版与 OMS 当前版；单证在看板点击提交</td><td>记录提交请求和业务结果，防止重复提交</td></tr></tbody></table></div></section>
+<section class="section" id="ch5"><h2 class="section-title"><span class="num">05</span>功能需求详述</h2>
+<h3 class="sub-title">A17 从公邮走到客户确认</h3><p>以下为虚构订单。09:10 客户发来 M 单及两箱重量资料，要求代办 VGM，并写明“提单上请勿显示 HS 编码”。14:20 的“请问收到了吗”只有追问，继续采用上午原件。系统保留显示指令，两箱重量分别绑定各自箱号。</p><h3 class="sub-title">录入前 · 同一字段出现两个数</h3><p>附件合计 120 箱，OMS 显示 100 箱。看板列出两值和各自出处，进入待单证审发。草稿写“本票资料列明 120 箱，订单记录为 100 箱，请确认本次提单应显示的件数。”单证审核发出后进入待客户回复。客户发回更正附件，系统按新版重新取值、校验。</p><h3 class="sub-title">保存后 · 把要客户补的内容一次说清</h3><p>冲突消除后保存 M 单，同步我方办理的 VGM。若校验发现第二箱缺 VGM 签名，草稿写明对应箱号和缺项，同批校验出的客户修改事项一并列出。内部配置错误交内部处理。客户补齐后再校验，通过后生成附当前 M 单 PDF 的确认草稿。</p><h3 class="sub-title">确认后 · 哪一版可以提交</h3><p>单证审发 A17 v3 格式件，客户回复“确认附件 v3”。看板显示客户确认版本、当前 OMS 保存版本及确认邮件。两版一致才进入待提交；若已有 v4，重新送客确认。单证点击后，凭 OMS 明确业务成功回执进入已提交。</p><div class="table-card"><table><thead><tr><th>看板状态</th><th>单证看到什么</th><th>退出条件</th></tr></thead><tbody><tr><td>待客户材料</td><td>订单及最近查信结果</td><td>取得有效资料</td></tr>
+<tr><td>AI 处理中</td><td>本轮资料版本和当前模块</td><td>生成草稿或转人工</td></tr>
+<tr><td>待单证审发</td><td>草稿类型、依据和附件</td><td>审核并发送</td></tr>
+<tr><td>待客户回复</td><td>已发版本及发出时间</td><td>客户补充、修改或确认</td></tr>
+<tr><td>待提交</td><td>确认依据与当前版本</td><td>单证点击，取得提交结果</td></tr>
+<tr><td>已提交</td><td>OMS 业务回执和对应版本</td><td>留档</td></tr>
+<tr><td>人工接管</td><td>已有人工单、拆并单或异常原因</td><td>由单证继续办理</td></tr></tbody></table></div></section>
+<section class="section" id="ch6"><h2 class="section-title"><span class="num">06</span>评测集与禁止上线条件</h2>
+<p><b>抽样与标注。</b> 以观察期内上海范围内的全部订单为覆盖分母，分别报告未收齐资料、按规则接管、进入录入及未完成票数。从常规、改稿、多箱和冲突场景留出独立验收样本。单证依据当轮可见资料标注应采用的版本、字段、箱号及应停位置；后续客户补件单独标记。</p><p><b>试点决策。</b> 同时报整票正确率、范围内无需人工改填的票数占比和全样本人工总分钟。达到准确率目标后，若人工总投入仍未下降，先定位复核和返工耗时。发现应停仍写、写错目标或重复保存，暂停相应范围，修复后用原失败样本及独立样本复验。深圳另列评审结果，待范围确认后独立统计。</p>
+<p>一期目标为整票准确率 ≥ 80%。在进入录入验收的适用样本中，以无需单证改填的整票数除以该组总票数；已有人工 M 单和拆并单单列。异常提醒按真实缺项、误报和漏报另计。填错后即使给出了提醒，该票仍计为填报错误。报告列出分子、分母、口岸、版本及未完成样本。</p><div class="table-card"><table><thead><tr><th>用例</th><th>预期结果</th><th>验收证据</th></tr></thead><tbody><tr><td>A17 收到追问／收到新版</td><td>追问保留原件，新版建立独立采用关系</td><td>实际选信与标准邮件版本</td></tr>
+<tr><td>两箱重量互换</td><td>判字段包错误，即使合计相同</td><td>两箱逐行比对</td></tr>
+<tr><td>有冲突／无冲突</td><td>前者进入确认，后者直接录入</td><td>真冲突命中、漏报及误报数</td></tr>
+<tr><td>人工 M 单／明确拆并单</td><td>跳过自动写入</td><td>目标原值与写请求次数</td></tr>
+<tr><td>VGM 客户自办</td><td>隐藏并不提交 VGM，保留责任依据</td><td>开关、办理判断、分项状态</td></tr>
+<tr><td>旧版确认或重复点击</td><td>拒绝旧版，重复请求不产生第二次提交</td><td>版本及实际请求数</td></tr>
+<tr><td>内部报错同时有客户缺项</td><td>内部问题留给单证，客户问题一次列全</td><td>校验清单与对客草稿</td></tr></tbody></table></div></section>
+<section class="section" id="ch7"><h2 class="section-title"><span class="num">07</span>异常处理与人工接手</h2>
+<div class="table-card"><table><thead><tr><th>触发情况</th><th>保留与继续</th><th>接手事项</th></tr></thead><tbody><tr><td>邮箱连接失败</td><td>记录读取失败及本轮检查范围</td><td>维护人员恢复连接后核查缺查时段</td></tr>
+<tr><td>一份附件局部不可读</td><td>保留原件及已读字段，按规则处理其余资料</td><td>单证查对应附件与位置</td></tr>
+<tr><td>M 已保存、VGM 被拒绝</td><td>保留 M 成功回执，VGM 记录明确拒绝</td><td>单证查看拒绝原因，按权限处理</td></tr>
+<tr><td>报告生成失败</td><td>保留分项保存事实</td><td>恢复报告生成，避免再次填报</td></tr>
+<tr><td>通知请求结果不明</td><td>保留原正文及发送尝试</td><td>核实通知状态，防止重复通知</td></tr></tbody></table></div></section>
+<section class="section" id="ch8"><h2 class="section-title"><span class="num">08</span>成本与业务可行性</h2>
+<p>在同一批样本上计时，从单证开始处理到取得最终提交结果。分别抽取资料齐全、附件较多和有新版的订单。记录人工查找、核对、录入、整理用时，以及自动处理后的人工复核和待办跟进用时。等待客户回复的时段单独记录。</p><div class="table-card"><table><thead><tr><th>测算项</th><th>口径</th></tr></thead><tbody><tr><td>单票节省人工分钟</td><td>人工全流程操作分钟 − 自动处理后人工操作分钟</td></tr>
+<tr><td>期间节省工时</td><td>各类单票平均节省分钟 × 该类实际覆盖票量，求和后除以 60</td></tr>
+<tr><td>单票运行成本</td><td>同批文档解析、模型与基础设施分摊成本 ÷ 处理票数；新版重做成本计入原票</td></tr>
+<tr><td>净收益估算</td><td>节省工时 × 业务认可的小时成本 − 期间运行与维护费用</td></tr></tbody></table></div><p>试点验收时填入实际票量、观测周期和样本分布。当前保留测算口径，费用和节省比例待实测。</p></section>
+<section class="section" id="ch9"><h2 class="section-title"><span class="num">09</span>非功能需求</h2>
+<div class="table-card"><table><thead><tr><th>场景</th><th>要求</th><th>验证方法</th></tr></thead><tbody><tr><td>并发与防重</td><td>同票在途互斥，同请求幂等</td><td>并发发现同封邮件，核对轮次及外部请求次数</td></tr>
+<tr><td>恢复</td><td>内部步骤可恢复，已发生的外部动作受防重约束</td><td>在保存与生成正文之间中断，再恢复</td></tr>
+<tr><td>追溯</td><td>每轮绑定资料、规则及程序版本</td><td>资料换版后仍能还原旧轮判断</td></tr>
+<tr><td>查询与刷新</td><td>列表、筛选、预览仅读取已有事实</td><td>刷新前后核对运行数和保存次数</td></tr></tbody></table></div></section>
+<section class="section" id="ch10"><h2 class="section-title"><span class="num">10</span>反馈收集与规则改进</h2>
+<p>单证反馈“A17 人工版里有 HS 编码”时，产品先定位比较的两个版本，核对当轮邮件、采用值、显示要求和人工修改时间。若人工后来取得编码，在差异解释中注明补充依据；若原邮件已有编码却漏读，记录字段、出处和识别问题。证据不足时保留待核实状态。</p><p>每项确认缺陷关联一个回归样本。识别问题回到附件读取或模型理解环节；适用条件错误回到对应规则；保存结果误判回到接口回执处理。用修订后版本再次处理授权样本，保留新旧两次结果供复核。</p></section>
+<section class="section" id="ch11"><h2 class="section-title"><span class="num">11</span>数据权限与合规</h2>
+<div class="table-card"><table><thead><tr><th>环境与对象</th><th>允许操作</th><th>边界</th></tr></thead><tbody><tr><td>本地模拟</td><td>合成资料验证全流程；Mailpit 验证邮件适配</td><td>Mailpit 仅接收独立合成样例</td></tr>
+<tr><td>研发授权测试</td><td>读取选定来源资料，向绑定测试目标填报保存，生成可查看正文</td><td>禁止向原单写入，测试单禁止发信</td></tr>
+<tr><td>生产启用范围</td><td>按已启用连接、操作权限和业务范围自动处理</td><td>后端验证环境、身份、目标及权限，生产不装配研发重跑入口</td></tr>
+<tr><td>资料与凭据</td><td>真实邮件、附件和完整证据保存在环境数据目录，凭据分环境保管</td><td>公开展示使用虚构单据；日志、队列、报告和截图排除秘密</td></tr></tbody></table></div></section>
+<section class="section" id="ch12"><h2 class="section-title"><span class="num">12</span>试点与上线计划</h2>
+<div class="table-card"><table><thead><tr><th>阶段</th><th>进入条件</th><th>退出依据</th></tr></thead><tbody><tr><td>模拟联调</td><td>规则、用例与合成样本就绪</td><td>主要场景、故障恢复和防重验证通过</td></tr>
+<tr><td>绑定测试单验证</td><td>明确原单、目标单和操作授权</td><td>真实资料按规则填报至测试目标，单证核对结果与待办</td></tr>
+<tr><td>业务验收</td><td>覆盖正常单、版本替换、缺项和异常回执</td><td>业务逐项确认，禁止上线项全部关闭</td></tr>
+<tr><td>生产试点</td><td>明确切换环境并启用指定订单范围和操作</td><td>逐批核对范围覆盖、保存回执及通知结果</td></tr></tbody></table></div><p>出现目标身份冲突或外部操作重复，暂停相关范围新增处理，保留在途事实和请求记录。核对受影响订单后按恢复规则处理，重新启用前复测触发问题的样本。</p></section>
+<section class="section" id="ch13"><h2 class="section-title"><span class="num">13</span>持续运营指标</h2>
+<div class="table-card"><table><thead><tr><th>模块</th><th>统计对象</th><th>判定方式</th></tr></thead><tbody><tr><td>R01 公邮提取</td><td>本轮合格来件</td><td>选对最新版本的票数／应选票数，漏选单列</td></tr>
+<tr><td>R02 邮件识别</td><td>文种、拆并单、特殊指令、VGM 责任</td><td>各判断分别与标注结果核对</td></tr>
+<tr><td>R03 字段包</td><td>字段与整票</td><td>核对来源、单位、箱号绑定和转换值</td></tr>
+<tr><td>R04 冲突</td><td>真实冲突及无冲突样本</td><td>分别统计发现率、误报率</td></tr>
+<tr><td>R05 录入</td><td>字段映射及保存请求</td><td>逐字段比较字段包与写入内容；另计明确保存成功率</td></tr>
+<tr><td>R06 校验</td><td>实际报错及处理去向</td><td>核对拦截率，分别统计内部、客户问题分流</td></tr>
+<tr><td>R07 草稿</td><td>每项待补内容及格式件</td><td>核对漏催、误催和附件版本一致性</td></tr>
+<tr><td>R08 提交</td><td>已获确认的提交尝试</td><td>按明确业务回执统计成功率，误提、重提交逐次记录</td></tr></tbody></table></div><p>运营看板另按口岸列出等待客户回复时长、单票人工复核分钟和对客往返轮次。指标用于解释耗时集中在哪一步。</p></section>
+<section class="section" id="ch14"><h2 class="section-title"><span class="num">14</span>相关方需求</h2>
+<div class="table-card"><table><thead><tr><th>使用方</th><th>工作场景</th><th>所需信息与操作</th></tr></thead><tbody><tr><td>单证</td><td>打开今天待办</td><td>按状态、口岸筛选；核对证据、审发草稿、处理异常和确认提交</td></tr>
+<tr><td>客户</td><td>收到需确认的邮件</td><td>看见具体字段、箱号、冲突值或最新格式件，一次反馈修改意见</td></tr>
+<tr><td>业务管理</td><td>核查覆盖范围与人工投入</td><td>按口岸和适用范围查看整票准确率、提醒质量、各环节积压与抽检样本</td></tr></tbody></table></div></section>
+<section class="section" id="ch15"><h2 class="section-title"><span class="num">15</span>预期时间计划</h2>
+<p>以下日期为一期推进计划，里程碑依据当周验证记录判定。</p><div class="table-card"><table><thead><tr><th>计划日期</th><th>工作</th><th>里程碑证据</th></tr></thead><tbody><tr><td>12/2 至 12/6</td><td>确认上海两组规则与深圳历史 SI 样本</td><td>确认范围、接口合同和回归样本</td></tr>
+<tr><td>12/7 至 12/13</td><td>联通 R01 至 R04</td><td>选信、识别、字段和冲突基线</td></tr>
+<tr><td>12/14 至 12/20</td><td>验证上海测试单分项保存，评审后续回信流程</td><td>保存回执、异常接手记录与回信流程评审意见</td></tr>
+<tr><td>12/21 至 12/27</td><td>上海样本复验，深圳单列差异评审</td><td>整票目标 ≥ 80%，独立核对提醒质量</td></tr>
+<tr><td>12/28 至 12/31</td><td>培训、试点扩面与线上抽检</td><td>按上海实际验收决定试点范围，深圳另行评审</td></tr></tbody></table></div></section>
+<section class="section" id="ch16"><h2 class="section-title"><span class="num">16</span>附录 · OMS 字段范围与后续规划</h2>
+<h3 class="sub-title">OMS 字段范围</h3><p>一期方案盘点六个页面区域，共 255 个逻辑字段。49 项确认必填，其中 13 项系统带出、核对后保留，36 项用于填报或控制；59 项按条件填写，142 项确认不填，5 项只读用于时效监控。</p><div class="table-card"><table><thead><tr><th>区域</th><th>评审时重点看什么</th></tr></thead><tbody><tr><td>顶部配置</td><td>核对发送渠道和账号。</td></tr>
+<tr><td>订舱信息</td><td>核对船名航次与订舱号；按规则处理港口、付款和放货方式。</td></tr>
+<tr><td>附加费</td><td>编辑附加费弹窗一期不填写。</td></tr>
+<tr><td>货物信息</td><td>件重尺按箱对应；毛重、皮重、VGM 缺单位按 KG，体积按 CBM；办理开关影响 VGM 列显隐。</td></tr>
+<tr><td>货物联络方</td><td>区分收发通角色和船司动态字段；勾选 TO ORDER 时收货人地址取消必填限制。</td></tr>
+<tr><td>反恐舱单</td><td>一期确认不填，延伸申报列入后续范围。</td></tr></tbody></table></div><h3 class="sub-title">后续规划</h3><p>一期稳定达标后，再评估授权场景的自动发信、自动确认提交、拆并单多目标填报及更多口岸。</p></section>
+<a href="../../manifest-overview.html#prd">← 返回截单项目总览</a></main></div>
+<script>
+const menu=document.querySelector('.mobile');
+menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>menu.open=false));
+const sections=[...document.querySelectorAll('section')];
+function highlight(){const current=sections.filter(section=>section.getBoundingClientRect().top<150).pop()||sections[0];document.querySelectorAll('.toc-sidebar nav a').forEach(link=>link.classList.toggle('active',link.hash==='#'+current.id));}
+addEventListener('scroll',highlight,{passive:true});highlight();
+</script></body></html>

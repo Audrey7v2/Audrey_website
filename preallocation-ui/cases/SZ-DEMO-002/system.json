@@ -1,0 +1,15 @@
+{
+  "so": "DEMOSO260002",
+  "receipt": "YANTIAN, CHINA, CNYTN",
+  "pol": "YANTIAN, CHINA,CNYTN",
+  "pod": "MANZANILLO, MEXICO, MXZLO",
+  "destination": "系统目的港：MANZANILLO, MEXICO, MXZLO",
+  "containers": "1*40HQ",
+  "vessel_voyage": "EVER LEADING/0814-086E",
+  "etd": "2026-12-16 00:00(人工填写)",
+  "commodity": "中文品名 普货；英文品名 RAW MATERIALS AND ACCESSORIES",
+  "cargo_nature": "普货",
+  "weight": "2710.000 KG",
+  "contract": "DEMO-SQ-02",
+  "order_no": "SZ-DEMO-002"
+}

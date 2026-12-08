@@ -1,0 +1,44 @@
+{
+  "order_number": "SHSE9800005",
+  "order_id": "b279bbe9-48d0-594d-8006-568e73c32674",
+  "original_source_id": 9800005,
+  "mbl_number": "CHN9800005",
+  "vessel": "DEMO PACIFIC 5",
+  "voyage": "8D05E",
+  "origin": "SHANGHAI",
+  "destination": "CAP-HAITIEN",
+  "etd": "2027-06-17T15:30:00Z",
+  "cutoff": "2027-06-12T07:00:00Z",
+  "created_at": "2027-06-08T02:50:39Z",
+  "customer": {
+    "schema_version": "1",
+    "id": "C5",
+    "name": "澜湾样例物流5部",
+    "department": null
+  },
+  "operators": [
+    {
+      "schema_version": "1",
+      "id": "P50",
+      "name": "contact505",
+      "department": null
+    }
+  ],
+  "route": {
+    "schema_version": "1",
+    "id": "route5",
+    "name": "上海出口",
+    "department": null
+  },
+  "carrier": {
+    "schema_version": "1",
+    "id": "carrier5",
+    "name": "CMA",
+    "department": null
+  },
+  "contacts": [
+    "contact501@example.invalid"
+  ],
+  "nodes": null,
+  "simulation": true
+}

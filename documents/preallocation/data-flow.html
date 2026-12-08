@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>深圳预配 · 数据流演示</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f7;color:#203633;font:14px/1.5 Inter,"PingFang SC",sans-serif}header{background:#173836;color:white;padding:13px 5%;display:flex;align-items:center;justify-content:space-between}header b{font-size:16px}small{font-size:12px}main{max-width:1120px;margin:auto;padding:18px 24px 30px}h1{font-size:25px;margin:0}h2{font-size:16px;margin:0}button,select{font:inherit;color:inherit;cursor:pointer}select,button{background:white;border:1px solid #bdccca;border-radius:5px;padding:6px 10px}.bar,.title{display:flex;align-items:center;justify-content:space-between;gap:10px}.bar{margin-bottom:14px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.source,.branch,.compare,.result{background:white;border:1px solid #c5d1ce;border-radius:6px}.source{padding:12px 14px;border-top:3px solid #488579}.source:nth-child(2){border-top-color:#748bb3}.source:nth-child(3){border-top-color:#ad8352}.source button{border:none;padding:1px 3px;font-size:12px;text-decoration:underline}.doc{font:12px/1.6 "Courier New",monospace;background:#f5f6f3;border-left:3px solid #bdc9c5;margin:8px 0;padding:5px 8px}.extract{font-size:12px;color:#536865}.flow{display:block;width:100%;height:32px;overflow:visible}.compare{overflow:hidden}.compare .title{padding:8px 14px;background:#264844;color:white}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:5px 12px;border-bottom:1px solid #e3e8e5}th{color:#596e6b;font-weight:500;background:#eef3f0}.warn{background:#fff1dc}.branch{padding:9px 12px;color:#58716c;border-top:3px solid #4a8c72}.branch p,.result p{margin:3px 0 0;font-size:13px}.mail{border-color:#82a5c2;color:#2e5f86}.review{border-color:#daa254;color:#915920}.off{border-color:#d4dad8;color:#929e9b;background:#f4f6f5}.result{padding:10px 15px;background:#e5f0ea;border-color:#a4bfaf}.result.pending{background:#fff8ed;border-color:#d8be93}dialog{border:1px solid #bdccca;border-radius:8px;width:min(520px,92vw);padding:24px}dialog::backdrop{background:#122e2ab0}dialog dl{display:grid;grid-template-columns:1fr 2fr;gap:8px}dd{margin:0}.paper{border-block:2px solid #445e58;padding:12px 0;margin:16px 0}.pulse{stroke-dasharray:6 8;animation:travel 2s linear infinite}@keyframes travel{to{stroke-dashoffset:-56}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}@media(max-width:700px){main{padding:12px 6px}.grid{gap:4px}.bar{flex-wrap:wrap}.source,.branch{padding:6px}.source .title{display:block}.doc{overflow-wrap:anywhere;padding:3px}.extract,.branch p{font-size:11px}td,th{padding:4px 2px;font-size:11px}h2{font-size:14px}}
+.evidence{padding:9px 14px;background:white}.down{text-align:center;color:#537c72;font-size:19px}.parts{margin:0}.parts div{display:grid;grid-template-columns:72px 1fr;padding:5px 0;border-bottom:1px solid #dfebe6}.parts dt{font-weight:bold}.parts small,.branch small{color:#63736e}.bar{position:sticky;top:0;background:#f5f7f7;z-index:2;padding:8px 0}.branch{overflow-wrap:anywhere}
+.artifact{margin:10px 0;color:#29384a}.mock{border:1px solid #c7d2dd;background:#fff;text-align:left;color:#29384a;box-shadow:0 2px 6px #23354812}.chrome{background:#eaf0f8;border-bottom:1px solid #cfdae7;color:#395b82;font-size:12px;padding:6px 9px;display:flex;justify-content:space-between;gap:5px}.chrome span{color:#62768a;font-size:10px}.mock article{padding:11px 13px}.mock h3{font-size:15px;margin:0 0 7px}.address{font-size:12px;line-height:1.7;background:#f6f8fa;padding:7px}.letter{padding:12px 0 5px;font-size:13px}.letter p{margin:7px 0}.letter blockquote{margin:8px 0;border-left:3px solid #e9ab54;background:#fff7e8;padding:6px 9px}.mock footer{background:#eff4f7;padding:7px;font-size:12px}.sheet dl{display:block;margin:7px 0}.sheet dl div{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #d6dfdf;padding:3px;font-size:12px}.sheet dt{color:#63736e}.sheet h3{border-bottom:2px solid #426366;padding-bottom:6px}.zoom{font-size:12px;border:0;background:transparent;color:#315e83;padding:4px 0}.branch:has(.artifact){background:#fbfcfd}dialog{width:min(720px,94vw);max-height:90vh}dialog .mock{margin-top:14px}dialog .mock article{padding:20px}dialog .letter,dialog .mock h3{font-size:16px}.mock{overflow-wrap:anywhere}@media(max-width:700px){.source .mock article,.branch .mock article{padding:5px}.source .sheet dl div{display:block}.chrome{flex-wrap:wrap}.branch .address{padding:3px}.grid:has(.branch .artifact){grid-template-columns:1fr}}
+</style>
+<header><b>深圳预配工作台</b><small>流程演示　/　虚构订单</small></header>
+<main><div class="bar"><h1>订单数据流</h1><select id="cases" aria-label="切换演示订单"></select></div><div id="map"></div></main>
+<dialog id="detail"><div class="title"><h2 id="dt"></h2><button onclick="detail.close()">关闭</button></div><div id="paper"></div></dialog>
+<script src="../../preallocation-ui/fictional-orders.js"></script>
+<script src="../../preallocation-ui/mail-fixtures.js"></script>
+<script src="../../preallocation-ui/demo-api.js"></script>
+<script>
+function lines(reverse,active=[true,true,true]){
+const colors=reverse?['#49846c','#497ca2','#bd8538']:['#488579','#748bb3','#ad8352'];
+return '<svg class="flow" viewBox="0 0 900 32" preserveAspectRatio="none" aria-hidden="true">'+[150,450,750].map((x,i)=>{
+const a=reverse?450:x,b=reverse?x:450,color=active[i]?colors[i]:'#cdd5d2',d='M'+a+' 0 V10 Q'+a+' 15 '+(a+(b-a)*.05)+' 15 H'+(b-(b-a)*.05)+' Q'+b+' 15 '+b+' 21 V29';
+return '<path d="'+d+'" fill="none" stroke="'+color+'" opacity=".45"/>'+(active[i]?'<path class="pulse" d="'+d+'" fill="none" stroke="'+color+'"/>':'')+'<path d="M'+(b-4)+' 26 l4 6 4 -6" fill="'+color+'"/>';
+}).join('')+'</svg>'}
+
+const selector=document.querySelector('#cases'), map=document.querySelector('#map');
+const dialog=document.querySelector('#detail'), paper=document.querySelector('#paper');
+const orders=window.preallocationOrders;
+orders.forEach(c=>selector.add(new Option(c.id+' · '+c.title,c.id)));
+const verificationLink=decodeURI(location.hash)==='#核实邮件';
+selector.value=verificationLink?'YP-TEST-007':'YP-TEST-006';
+const esc=value=>String(value??'未提供').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const band=(title,body)=>'<section class="compare"><div class="title"><h2>'+esc(title)+'</h2></div>'+body+'</section>';
+const table=(headers,rows)=>'<div style="overflow-x:auto"><table><thead><tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const arrow='<div class="down">↓</div>';
+let previews=[],revision=0;
+function preview(title,body,label){
+  const key=previews.push({title,body})-1;
+  return '<button type="button" data-view="'+key+'">'+esc(label)+' ↗</button>';
+}
+function documentImage(id,title){
+  return '<img style="display:block;width:100%;height:auto" src="../../'+esc(window.demoDocument(id))+'" alt="'+esc(title)+'">';
+}
+function attachment(a){return preview(a.filename,documentImage(a.id,a.filename),a.filename)}
+function letter(m){
+  const addr=list=>list.map(x=>x.address).join('；')||'无';
+  return '<article class="mock"><h3>'+esc(m.subject)+'</h3><div class="address">收件人　'+esc(addr(m.to))+'<br>抄送人　'+esc(addr(m.cc))+'</div><p style="white-space:pre-wrap">'+esc(m.body)+'</p>'+m.attachments.map(attachment).join(' ')+'</article>';
+}
+async function render(){
+  const token=++revision,c=orders.find(c=>c.id===selector.value);
+  const api=async(s,post=false)=>{
+    const r=await fetch('/api/orders/'+c.id+s,post?{method:'POST',body:'{}'}:{});
+    if(!r.ok)throw Error('无法读取本票数据');return r.json();
+  };
+  await api('/process',true);
+  const [detail,verification,evaluation]=await Promise.all([api(''),api('/verification-mails'),api('/mail-evaluation')]);
+  if(token!==revision)return;
+  previews=[];
+  const checks=detail.business.checks_json;
+  const fields=Object.keys(c.docs.system).map(k=>[c.labels[k],c.docs.system[k]]);
+  const sources=[['系统订单',table(['字段','系统值'],fields)],['客户托书',documentImage(c.id+'-instruction','客户托书')],['本轮 BC',documentImage(c.id+'-bc','本轮 BC')]];
+  const nodes=sources.map(([title,body])=>'<section class="source"><div class="title"><h2>'+title+'</h2>'+preview(title,body,'放大查看')+'</div><div style="max-height:200px;overflow:auto">'+body+'</div></section>').join('');
+  const relationships=table(['字段','系统订单','客户托书','本轮 BC','采用值 / 核对结果'],checks.map(x=>[x.label,x.sources.system.value,x.sources.instruction.value,x.sources.bc.value,x.blocking?'待核实':x.accepted_value]));
+  let flow=band('业务系统接入 · '+c.id,'<p>'+esc(c.customer)+'　'+esc(c.so)+'</p>')+lines(true)+'<div class="grid">'+nodes+'</div>'+lines(false)+band('逐 SO 三方核对',relationships);
+  const updates=Object.entries(c.docs.mail_update);
+  if(updates.length)flow+=arrow+band('本票邮件更新',table(['字段','邮件更新值'],updates.map(([k,v])=>[c.labels[k]||k,v])));
+  if(verification.items.length){
+    flow+=arrow+band('待核实 · 内部核实邮件',verification.items.map(letter).join(''));
+  }else{
+    const result=evaluation.result,ai=result.ai;
+    const attachmentViews=[['AI 对客 SO',ai.attachments],['本轮原始 BC',[{id:c.id+'-bc',filename:'BC.pdf'}]],['模拟人工实发附件',result.human.flatMap(m=>m.attachments)]];
+    const docs=attachmentViews.map(([label,items])=>'<section class="source"><h2>'+label+'</h2>'+ (items.length?items.map(a=>documentImage(a.id,a.filename)+attachment(a)).join(''):'本轮人工邮件未附文件')+'</section>').join('');
+    flow+=arrow+band('对客附件与预配邮件',letter(ai))+arrow+band('与同轮人工邮件比较',table(['比较项','结论'],Object.entries(result.metrics.parts).map(([k,v])=>[({recipients:'合并收抄名单',subject:'主题',body:'正文',attachments:'附件'})[k],v==='equal'?'一致':'有差异']))+result.human.map((m,i)=>preview(m.subject,letter(m),'查看人工邮件 '+(i+1))).join(' '))+'<div class="grid">'+docs+'</div>';
+  }
+  map.innerHTML=flow;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-view]');if(!b)return;
+  const v=previews[Number(b.dataset.view)];document.querySelector('#dt').textContent=v.title;paper.innerHTML=v.body;
+  if(!dialog.open)dialog.showModal();
+});
+function refresh(){return render().catch(e=>{map.textContent=e.message})}
+selector.onchange=refresh;refresh().then(()=>{if(verificationLink)map.lastElementChild?.scrollIntoView()});
+</script></html>

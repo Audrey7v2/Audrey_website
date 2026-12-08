@@ -1,0 +1,2536 @@
+{
+  "scope": {
+    "orders": 200,
+    "compared": 58
+  },
+  "cases": [
+    {
+      "order": "YP-TEST-001",
+      "so": "DEMO-BKG-001",
+      "case": "船期更新与补料时间",
+      "historical_group_count": 1,
+      "checks": [
+        {
+          "field": "so",
+          "label": "SO／订舱号",
+          "inputs": {
+            "bc": "DEMO-BKG-001",
+            "system": "DEMO-BKG-001",
+            "instruction": null
+          },
+          "accepted": "DEMO-BKG-001",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "receipt",
+          "label": "收货地",
+          "inputs": {
+            "bc": "YANTIAN",
+            "system": "YANTIAN",
+            "instruction": "Yantian"
+          },
+          "accepted": "YANTIAN",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "pol",
+          "label": "起运港",
+          "inputs": {
+            "bc": "YANTIAN",
+            "system": "YANTIAN",
+            "instruction": "Yantian"
+          },
+          "accepted": "YANTIAN",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "pod",
+          "label": "卸货港",
+          "inputs": {
+            "bc": "COLON CONTAINER TERMINAL",
+            "system": null,
+            "instruction": "Colon Container Terminal"
+          },
+          "accepted": "COLON CONTAINER TERMINAL",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "destination",
+          "label": "目的地",
+          "inputs": {
+            "bc": "COLON FREE ZONE",
+            "system": null,
+            "instruction": "Colon Free Zone"
+          },
+          "accepted": "COLON FREE ZONE",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "containers",
+          "label": "箱型箱量",
+          "inputs": {
+            "bc": "1*40HQ",
+            "system": "1*40HQ  ",
+            "instruction": "1*40HQ"
+          },
+          "accepted": "1*40HQ",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "vessel_voyage",
+          "label": "船名航次",
+          "inputs": {
+            "bc": "EVER MAX 1387-017E",
+            "system": "EVER MAX 1387-017E",
+            "instruction": null
+          },
+          "accepted": "EVER MAX 1387-017E",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "etd",
+          "label": "开船时间",
+          "inputs": {
+            "bc": "2026-12-05",
+            "system": "2026-12-10",
+            "instruction": null
+          },
+          "accepted": "2026-12-10",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "commodity",
+          "label": "品名",
+          "inputs": {
+            "bc": "货名-01-01",
+            "system": null,
+            "instruction": "货名-01-02"
+          },
+          "accepted": null,
+          "status": "granularity",
+          "blocking": false
+        },
+        {
+          "field": "cargo_nature",
+          "label": "货物性质",
+          "inputs": {
+            "bc": "NON-HAZARDOUS",
+            "system": "普货",
+            "instruction": null
+          },
+          "accepted": "NON-HAZARDOUS",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "weight",
+          "label": "重量",
+          "inputs": {
+            "bc": "15000.00",
+            "system": "15000.000",
+            "instruction": "15000.000"
+          },
+          "accepted": null,
+          "status": "review",
+          "blocking": false
+        },
+        {
+          "field": "contract",
+          "label": "合约号",
+          "inputs": {
+            "bc": "合约-01-01",
+            "system": "合约-01-01",
+            "instruction": null
+          },
+          "accepted": "合约-01-01",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "closeVGMTi",
+          "label": "截VGM时间",
+          "inputs": {
+            "mail_update": "2026-12-07 12:00:00"
+          },
+          "accepted": "2026-12-07 12:00:00",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "closeBillTi",
+          "label": "截单时间",
+          "inputs": {
+            "mail_update": "2026-12-07 09:00:00"
+          },
+          "accepted": "2026-12-07 09:00:00",
+          "status": "match",
+          "blocking": false
+        }
+      ],
+      "bc_versions": [
+        {
+          "document": "BC-01-01",
+          "created": 1794559024000,
+          "selected": true
+        }
+      ],
+      "process": "completed",
+      "source_mail": {
+        "sender": [
+          "person-01-01@example.invalid"
+        ],
+        "to": [
+          "person-01-02@example.invalid",
+          "person-01-03@example.invalid"
+        ],
+        "cc": [
+          "person-01-04@example.invalid",
+          "person-01-05@example.invalid",
+          "person-01-04@example.invalid"
+        ],
+        "sent_at": 1796204069000,
+        "order": "YP-TEST-001",
+        "so": "DEMO-BKG-001"
+      },
+      "ai": {
+        "to": [
+          "person-01-02@example.invalid"
+        ],
+        "cc": [
+          "person-01-03@example.invalid",
+          "person-01-04@example.invalid",
+          "person-01-05@example.invalid"
+        ],
+        "subject": "Re: DEMO-BKG-001 / YP-TEST-001 / YANTIAN 至 COLON FREE ZONE",
+        "body": "您好，请查收本票预配附件，并核对以下信息。\nSO／订舱号：DEMO-BKG-001；收货地：YANTIAN；起运港：YANTIAN；卸货港：COLON CONTAINER TERMINAL；箱型箱量：1*40HQ；船名航次：EVER MAX 1387-017E；开船时间：2026-12-10\n谢谢。",
+        "attachments": [
+          {
+            "file": "附件-01-01",
+            "content": "内容-01-01",
+            "source": "BC-01-01",
+            "format": ".pdf"
+          }
+        ]
+      },
+      "human": [
+        {
+          "to": [
+            "person-01-02@example.invalid",
+            "person-01-03@example.invalid"
+          ],
+          "cc": [
+            "person-01-04@example.invalid",
+            "person-01-05@example.invalid",
+            "person-01-04@example.invalid"
+          ],
+          "subject": "DEMO-BKG-001 / YP-TEST-001 / YANTIAN 至 COLON FREE ZONE",
+          "body": "船期调整，ETA 更新为 12 月 7 日；VGM 截止 12 月 5 日 17:00。请于 12 月 4 日 16:00 前提供一次性补料及 VGM。",
+          "attachments": [
+            {
+              "file": "附件-01-02",
+              "content": "内容-01-01",
+              "source": null,
+              "format": ".pdf"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "body": "different",
+        "subject": "equal",
+        "recipients": "equal",
+        "attachments": "equal"
+      },
+      "evidence": [
+        {
+          "part": "recipients",
+          "field": "收件人和抄送人",
+          "kind": "equivalent",
+          "result": "equal"
+        },
+        {
+          "part": "subject",
+          "field": "主题标识与内容",
+          "kind": "equivalent",
+          "result": "equal"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "conflict",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "equivalent",
+          "result": "equal"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "unconfirmed",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "unconfirmed",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "unconfirmed",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "equivalent",
+          "result": "equal"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "equivalent",
+          "result": "equal"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "unconfirmed",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "unconfirmed",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "attachments",
+          "field": "SO覆盖",
+          "kind": "equivalent",
+          "result": "equal"
+        },
+        {
+          "part": "attachments",
+          "field": "船名航次",
+          "kind": "equivalent",
+          "result": "equal",
+          "ai": "VESSEL/VOYAGE(船名/航次): EVER MAX 1387-017E",
+          "human": "VESSEL/VOYAGE(船名/航次): EVER MAX 1387-017E"
+        },
+        {
+          "part": "attachments",
+          "field": "船期",
+          "kind": "equivalent",
+          "result": "equal",
+          "ai": "     ETD DATE        :2026/12/05\n     ETA DATE        :2027/01/03 (SUBJECT TO CHANGE WITHOUT PRIOR NOTICE)",
+          "human": "     ETD DATE        :2026/12/05\n     ETA DATE        :2027/01/03 (SUBJECT TO CHANGE WITHOUT PRIOR NOTICE)"
+        },
+        {
+          "part": "attachments",
+          "field": "箱型箱量",
+          "kind": "equivalent",
+          "result": "equal",
+          "ai": "1  /40' HI-CUBE              15,000.00 +3,750     28,750           (NON-HAZARDOUS) ",
+          "human": "1  /40' HI-CUBE              15,000.00 +3,750     28,750           (NON-HAZARDOUS) "
+        },
+        {
+          "part": "attachments",
+          "field": "港口",
+          "kind": "equivalent",
+          "result": "equal",
+          "ai": "FROM               : YANTIAN, CHINA,PEOPLE'S REPUBLIC OF CHINA\nPORT OF DISCHARGE (卸货港):COLON CONTAINER TERMINAL,PANAMA",
+          "human": "FROM               : YANTIAN, CHINA,PEOPLE'S REPUBLIC OF CHINA\nPORT OF DISCHARGE (卸货港):COLON CONTAINER TERMINAL,PANAMA"
+        },
+        {
+          "part": "attachments",
+          "field": "主体名称",
+          "kind": "equivalent",
+          "result": "equal"
+        },
+        {
+          "part": "attachments",
+          "field": "附属信息",
+          "kind": "equivalent",
+          "result": "equal"
+        }
+      ]
+    },
+    {
+      "order": "YP-TEST-002",
+      "so": "DEMO-BKG-002",
+      "case": "同轮三封人工邮件",
+      "historical_group_count": 1,
+      "checks": [
+        {
+          "field": "so",
+          "label": "SO／订舱号",
+          "inputs": {
+            "bc": "DEMO-BKG-002",
+            "system": "DEMO-BKG-002",
+            "instruction": null
+          },
+          "accepted": "DEMO-BKG-002",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "receipt",
+          "label": "收货地",
+          "inputs": {
+            "bc": "SHEKOU",
+            "system": "SHEKOU",
+            "instruction": null
+          },
+          "accepted": "SHEKOU",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "pol",
+          "label": "起运港",
+          "inputs": {
+            "bc": "SHEKOU",
+            "system": "SHEKOU",
+            "instruction": "SHEKOU"
+          },
+          "accepted": "SHEKOU",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "pod",
+          "label": "卸货港",
+          "inputs": {
+            "bc": "MANZANILLO",
+            "system": null,
+            "instruction": "MANZANILLO"
+          },
+          "accepted": "MANZANILLO",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "destination",
+          "label": "目的地",
+          "inputs": {
+            "bc": "MANZANILLO",
+            "system": null,
+            "instruction": null
+          },
+          "accepted": null,
+          "status": "missing",
+          "blocking": false
+        },
+        {
+          "field": "containers",
+          "label": "箱型箱量",
+          "inputs": {
+            "bc": "1*40HQ",
+            "system": "1*40HQ  ",
+            "instruction": "1*40HQ"
+          },
+          "accepted": "1*40HQ",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "vessel_voyage",
+          "label": "船名航次",
+          "inputs": {
+            "bc": "CSCL SPRING 069E",
+            "system": "CSCL SPRING 069E",
+            "instruction": null
+          },
+          "accepted": "CSCL SPRING 069E",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "etd",
+          "label": "开船时间",
+          "inputs": {
+            "bc": "2026-12-06",
+            "system": "2026-12-06",
+            "instruction": null
+          },
+          "accepted": "2026-12-06",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "commodity",
+          "label": "品名",
+          "inputs": {
+            "bc": "货名-02-01",
+            "system": null,
+            "instruction": "货名-02-02"
+          },
+          "accepted": null,
+          "status": "review",
+          "blocking": false
+        },
+        {
+          "field": "cargo_nature",
+          "label": "货物性质",
+          "inputs": {
+            "bc": null,
+            "system": "普货",
+            "instruction": null
+          },
+          "accepted": null,
+          "status": "missing",
+          "blocking": false
+        },
+        {
+          "field": "weight",
+          "label": "重量",
+          "inputs": {
+            "bc": "5800.000",
+            "system": "9265.000",
+            "instruction": "10000"
+          },
+          "accepted": null,
+          "status": "review",
+          "blocking": false
+        },
+        {
+          "field": "contract",
+          "label": "合约号",
+          "inputs": {
+            "bc": "合约-02-01",
+            "system": "合约-02-01",
+            "instruction": null
+          },
+          "accepted": "合约-02-01",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "closeVGMTi",
+          "label": "截VGM时间",
+          "inputs": {
+            "mail_update": "2026-12-04 15:00:00"
+          },
+          "accepted": "2026-12-04 15:00:00",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "closeBillTi",
+          "label": "截单时间",
+          "inputs": {
+            "mail_update": "2026-12-03 11:00:00"
+          },
+          "accepted": "2026-12-03 11:00:00",
+          "status": "match",
+          "blocking": false
+        }
+      ],
+      "bc_versions": [
+        {
+          "document": "BC-02-01",
+          "created": 1795680604000,
+          "selected": true
+        }
+      ],
+      "process": "completed",
+      "source_mail": {
+        "sender": [
+          "person-02-01@example.invalid"
+        ],
+        "to": [
+          "person-02-02@example.invalid",
+          "person-02-03@example.invalid",
+          "person-02-04@example.invalid",
+          "person-02-05@example.invalid"
+        ],
+        "cc": [
+          "person-02-06@example.invalid"
+        ],
+        "sent_at": 1796269729000,
+        "order": "YP-TEST-002",
+        "so": "DEMO-BKG-002"
+      },
+      "ai": {
+        "to": [
+          "person-02-02@example.invalid",
+          "person-02-05@example.invalid"
+        ],
+        "cc": [
+          "person-02-03@example.invalid",
+          "person-02-04@example.invalid",
+          "person-02-06@example.invalid"
+        ],
+        "subject": "Re: 提单 COPY / VGM 已提交 / DEMO-BKG-002 / YP-TEST-002 / SHEKOU 至 MANZANILLO",
+        "body": "您好，请查收本票预配附件，并核对以下信息。\nSO／订舱号：DEMO-BKG-002；收货地：SHEKOU；起运港：SHEKOU；卸货港：MANZANILLO；箱型箱量：1*40HQ；船名航次：CSCL SPRING 069E；开船时间：2026-12-06\n谢谢。",
+        "attachments": [
+          {
+            "file": "附件-02-01",
+            "content": "内容-02-01",
+            "source": "BC-02-01",
+            "format": ".pdf"
+          }
+        ]
+      },
+      "human": [
+        {
+          "to": [
+            "person-02-04@example.invalid",
+            "person-02-05@example.invalid"
+          ],
+          "cc": [
+            "person-02-02@example.invalid",
+            "person-02-03@example.invalid",
+            "person-02-06@example.invalid"
+          ],
+          "subject": "DEMO-BKG-002 / YP-TEST-002 / SHEKOU 至 MANZANILLO",
+          "body": "这一水已爆仓，现已开仓，请及时安排提柜。",
+          "attachments": []
+        },
+        {
+          "to": [
+            "person-02-04@example.invalid",
+            "person-02-05@example.invalid"
+          ],
+          "cc": [
+            "person-02-02@example.invalid",
+            "person-02-03@example.invalid",
+            "person-02-06@example.invalid"
+          ],
+          "subject": "DEMO-BKG-002 / YP-TEST-002 / SHEKOU 至 MANZANILLO",
+          "body": "请在 12 月 3 日 11 点之前提供 SI 和 VGM。",
+          "attachments": []
+        },
+        {
+          "to": [
+            "person-02-04@example.invalid",
+            "person-02-05@example.invalid"
+          ],
+          "cc": [
+            "person-02-02@example.invalid",
+            "person-02-03@example.invalid",
+            "person-02-06@example.invalid"
+          ],
+          "subject": "DEMO-BKG-002 / YP-TEST-002 / SHEKOU 至 MANZANILLO",
+          "body": "附件 SO 先放，操作时间出来后会再通知。",
+          "attachments": [
+            {
+              "file": "附件-02-02",
+              "content": "内容-02-01",
+              "source": null,
+              "format": ".pdf"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "body": "different",
+        "subject": "different",
+        "recipients": "equal",
+        "attachments": "equal"
+      },
+      "evidence": [
+        {
+          "part": "recipients",
+          "field": "收件人和抄送人",
+          "kind": "equivalent",
+          "result": "equal"
+        },
+        {
+          "part": "subject",
+          "field": "主题标识与内容",
+          "kind": "identifier_difference",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "conflict",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "unconfirmed",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "ai_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "equivalent",
+          "result": "equal"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "equivalent",
+          "result": "equal"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "conflict",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "attachments",
+          "field": "SO覆盖",
+          "kind": "equivalent",
+          "result": "equal"
+        },
+        {
+          "part": "attachments",
+          "field": "船名航次",
+          "kind": "equivalent",
+          "result": "equal",
+          "ai": "Vessel Voyage Dir  : CSCL SPRING 069E",
+          "human": "Vessel Voyage Dir  : CSCL SPRING 069E"
+        },
+        {
+          "part": "attachments",
+          "field": "船期",
+          "kind": "equivalent",
+          "result": "equal",
+          "ai": "E T D    : 06Dec26",
+          "human": "E T D    : 06Dec26"
+        },
+        {
+          "part": "attachments",
+          "field": "箱型箱量",
+          "kind": "equivalent",
+          "result": "equal",
+          "ai": "EQ Type/Q'ty           : 40HC-1",
+          "human": "EQ Type/Q'ty           : 40HC-1"
+        },
+        {
+          "part": "attachments",
+          "field": "港口",
+          "kind": "equivalent",
+          "result": "equal",
+          "ai": "Place of Receipt       : SHEKOU | Port of Loading  : SHEKOU\nPort of Discharge     : MANZANILLO\nPlace of Delivery      : MANZANILLO",
+          "human": "Place of Receipt       : SHEKOU | Port of Loading  : SHEKOU\nPort of Discharge     : MANZANILLO\nPlace of Delivery      : MANZANILLO"
+        },
+        {
+          "part": "attachments",
+          "field": "主体名称",
+          "kind": "equivalent",
+          "result": "equal"
+        },
+        {
+          "part": "attachments",
+          "field": "附属信息",
+          "kind": "equivalent",
+          "result": "equal"
+        }
+      ]
+    },
+    {
+      "order": "YP-TEST-003",
+      "so": "DEMO-BKG-003",
+      "case": "相同收抄名单与不同附件",
+      "historical_group_count": 2,
+      "checks": [
+        {
+          "field": "so",
+          "label": "SO／订舱号",
+          "inputs": {
+            "bc": "DEMO-BKG-003",
+            "system": "DEMO-BKG-003",
+            "instruction": null
+          },
+          "accepted": "DEMO-BKG-003",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "receipt",
+          "label": "收货地",
+          "inputs": {
+            "bc": "YANTIAN",
+            "system": "YANTIAN",
+            "instruction": null
+          },
+          "accepted": "YANTIAN",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "pol",
+          "label": "起运港",
+          "inputs": {
+            "bc": "YANTIAN",
+            "system": "YANTIAN",
+            "instruction": "YANTIAN"
+          },
+          "accepted": "YANTIAN",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "pod",
+          "label": "卸货港",
+          "inputs": {
+            "bc": "IQUIQUE",
+            "system": null,
+            "instruction": "IQUIQUE"
+          },
+          "accepted": "IQUIQUE",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "destination",
+          "label": "目的地",
+          "inputs": {
+            "bc": "IQUIQUE",
+            "system": null,
+            "instruction": "IQUIQUE"
+          },
+          "accepted": "IQUIQUE",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "containers",
+          "label": "箱型箱量",
+          "inputs": {
+            "bc": "1*40HQ",
+            "system": "1*40HQ  ",
+            "instruction": "1*40HQ"
+          },
+          "accepted": "1*40HQ",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "vessel_voyage",
+          "label": "船名航次",
+          "inputs": {
+            "bc": "HMM BLESSING 0041E",
+            "system": "HMM BLESSING 0041E",
+            "instruction": "MSC ARIA III HQ641R"
+          },
+          "accepted": "HMM BLESSING 0041E",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "etd",
+          "label": "开船时间",
+          "inputs": {
+            "bc": "2026-12-02",
+            "system": "2026-12-02",
+            "instruction": null
+          },
+          "accepted": "2026-12-02",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "commodity",
+          "label": "品名",
+          "inputs": {
+            "bc": null,
+            "system": null,
+            "instruction": "货名-03-01"
+          },
+          "accepted": null,
+          "status": "missing",
+          "blocking": false
+        },
+        {
+          "field": "cargo_nature",
+          "label": "货物性质",
+          "inputs": {
+            "bc": null,
+            "system": "普货",
+            "instruction": null
+          },
+          "accepted": null,
+          "status": "missing",
+          "blocking": false
+        },
+        {
+          "field": "weight",
+          "label": "重量",
+          "inputs": {
+            "bc": null,
+            "system": "9211.000",
+            "instruction": "9211"
+          },
+          "accepted": null,
+          "status": "review",
+          "blocking": false
+        },
+        {
+          "field": "contract",
+          "label": "合约号",
+          "inputs": {
+            "bc": "合约-03-01",
+            "system": "合约-03-01",
+            "instruction": null
+          },
+          "accepted": "合约-03-01",
+          "status": "match",
+          "blocking": false
+        }
+      ],
+      "bc_versions": [
+        {
+          "document": "BC-03-01",
+          "created": 1795434379000,
+          "selected": false
+        },
+        {
+          "document": "BC-03-02",
+          "created": 1795773613000,
+          "selected": true
+        }
+      ],
+      "process": "completed",
+      "source_mail": {
+        "sender": [
+          "person-03-01@example.invalid"
+        ],
+        "to": [
+          "person-03-02@example.invalid",
+          "person-03-03@example.invalid"
+        ],
+        "cc": [
+          "person-03-04@example.invalid",
+          "person-03-05@example.invalid",
+          "person-03-06@example.invalid"
+        ],
+        "sent_at": 1795774845000,
+        "order": "YP-TEST-003",
+        "so": "DEMO-BKG-003"
+      },
+      "ai": {
+        "to": [
+          "person-03-02@example.invalid",
+          "person-03-03@example.invalid"
+        ],
+        "cc": [
+          "person-03-04@example.invalid",
+          "person-03-05@example.invalid",
+          "person-03-06@example.invalid"
+        ],
+        "subject": "Re: 更新操作时间 / DEMO-BKG-003 / YP-TEST-003 / YANTIAN 至 IQUIQUE",
+        "body": "您好，请查收本票预配附件，并核对以下信息。\nSO／订舱号：DEMO-BKG-003；收货地：YANTIAN；起运港：YANTIAN；卸货港：IQUIQUE；箱型箱量：1*40HQ；船名航次：HMM BLESSING 0041E；开船时间：2026-12-02\n谢谢。",
+        "attachments": [
+          {
+            "file": "附件-03-01",
+            "content": "内容-03-01",
+            "source": "BC-03-02",
+            "format": ".pdf"
+          }
+        ]
+      },
+      "human": [
+        {
+          "to": [
+            "person-03-02@example.invalid",
+            "person-03-03@example.invalid"
+          ],
+          "cc": [
+            "person-03-04@example.invalid",
+            "person-03-05@example.invalid",
+            "person-03-06@example.invalid"
+          ],
+          "subject": "DEMO-BKG-003 / YP-TEST-003 / YANTIAN 至 IQUIQUE",
+          "body": "请仔细检查起运港、目的港、柜型和柜量。VGM/SI 请于 12 月 3 日 17:00 前提交。",
+          "attachments": [
+            {
+              "file": "附件-03-02",
+              "content": "内容-03-02",
+              "source": null,
+              "format": ".pdf"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "body": "different",
+        "subject": "different",
+        "recipients": "equal",
+        "attachments": "different"
+      },
+      "evidence": [
+        {
+          "part": "recipients",
+          "field": "收件人和抄送人",
+          "kind": "equivalent",
+          "result": "equal"
+        },
+        {
+          "part": "subject",
+          "field": "主题标识与内容",
+          "kind": "identifier_difference",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "ai_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "ai_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "attachments",
+          "field": "SO覆盖",
+          "kind": "equivalent",
+          "result": "equal"
+        },
+        {
+          "part": "attachments",
+          "field": "船名航次",
+          "kind": "equivalent",
+          "result": "equal",
+          "ai": "船名/航次: | HMM BLESSING   /   0041E | PROFORMA ETD: | 02-Dec-2026",
+          "human": "船名/航次: | HMM BLESSING   /   0041E | PROFORMA ETD: | 02-Dec-2026"
+        },
+        {
+          "part": "attachments",
+          "field": "船期",
+          "kind": "attachment_difference",
+          "result": "different",
+          "ai": "02-Dec-2026 00:01\n交重截数时间: | 08-Dec-2026  17:00 | hr\n1)通过电子方式提交的截止时间: | 08-Dec-2026  15:00\n截报关时间: | 08-Dec-2026  12:00 | hr\n截放行时间: | 08-Dec-2026  12:00 | hr\n提单补料 (Shipping Instruction) 截数时间 :  | 08-Dec-26 17:00  | hr",
+          "human": "28-Nov-2026 00:01\n交重截数时间: | 04-Dec-2026  12:00 | hr\n1)通过电子方式提交的截止时间: | 04-Dec-2026  10:00\n截报关时间: | 04-Dec-2026  12:00 | hr\n截放行时间: | 04-Dec-2026  12:00 | hr\n提单补料 (Shipping Instruction) 截数时间 :  | 04-Dec-26 12:00  | hr"
+        },
+        {
+          "part": "attachments",
+          "field": "箱型箱量",
+          "kind": "equivalent",
+          "result": "equal",
+          "ai": "柜型/数量: | 40' HIGH CUBE | (不随船期变动)",
+          "human": "柜型/数量: | 40' HIGH CUBE | (不随船期变动)"
+        },
+        {
+          "part": "attachments",
+          "field": "港口",
+          "kind": "equivalent",
+          "result": "equal",
+          "ai": "装货港: | YANTIAN;CHINA\n卸货港: | IQUIQUE;CHILE",
+          "human": "装货港: | YANTIAN;CHINA\n卸货港: | IQUIQUE;CHILE"
+        },
+        {
+          "part": "attachments",
+          "field": "主体名称",
+          "kind": "equivalent",
+          "result": "equal"
+        },
+        {
+          "part": "attachments",
+          "field": "附属信息",
+          "kind": "unconfirmed",
+          "result": "different"
+        },
+        {
+          "part": "attachments",
+          "field": "附属信息",
+          "kind": "unconfirmed",
+          "result": "different"
+        }
+      ]
+    },
+    {
+      "order": "YP-TEST-004",
+      "so": "DEMO-BKG-004",
+      "case": "换船通知与订舱附件",
+      "historical_group_count": 24,
+      "checks": [
+        {
+          "field": "so",
+          "label": "SO／订舱号",
+          "inputs": {
+            "bc": "DEMO-BKG-004",
+            "system": "DEMO-BKG-004",
+            "instruction": null
+          },
+          "accepted": "DEMO-BKG-004",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "receipt",
+          "label": "收货地",
+          "inputs": {
+            "bc": null,
+            "system": "SHEKOU",
+            "instruction": null
+          },
+          "accepted": null,
+          "status": "missing",
+          "blocking": false
+        },
+        {
+          "field": "pol",
+          "label": "起运港",
+          "inputs": {
+            "bc": "SHEKOU",
+            "system": "SHEKOU",
+            "instruction": "SHENZHEN"
+          },
+          "accepted": null,
+          "status": "granularity",
+          "blocking": false
+        },
+        {
+          "field": "pod",
+          "label": "卸货港",
+          "inputs": {
+            "bc": "NAVEGANTES",
+            "system": null,
+            "instruction": null
+          },
+          "accepted": null,
+          "status": "missing",
+          "blocking": false
+        },
+        {
+          "field": "destination",
+          "label": "目的地",
+          "inputs": {
+            "bc": null,
+            "system": null,
+            "instruction": "NAVEGANTES"
+          },
+          "accepted": null,
+          "status": "missing",
+          "blocking": false
+        },
+        {
+          "field": "containers",
+          "label": "箱型箱量",
+          "inputs": {
+            "bc": "1*40HQ",
+            "system": "1*40HQ  ",
+            "instruction": "1*40HQ"
+          },
+          "accepted": "1*40HQ",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "vessel_voyage",
+          "label": "船名航次",
+          "inputs": {
+            "bc": "COSCO SHIPPING ARGENTINA SE2040W19",
+            "system": "CMA CGM ATLANTIC SE30Y0W19",
+            "instruction": null,
+            "mail_update": "CMA CGM ATLANTIC SE30Y0W19"
+          },
+          "accepted": "CMA CGM ATLANTIC SE30Y0W19",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "etd",
+          "label": "开船时间",
+          "inputs": {
+            "bc": "2026-12-03",
+            "system": "2026-12-16",
+            "instruction": "2026-12-03",
+            "mail_update": "2026-12-16 23:00:00"
+          },
+          "accepted": "2026-12-16 23:00:00",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "commodity",
+          "label": "品名",
+          "inputs": {
+            "bc": "货名-04-01",
+            "system": null,
+            "instruction": "货名-04-02"
+          },
+          "accepted": null,
+          "status": "review",
+          "blocking": false
+        },
+        {
+          "field": "cargo_nature",
+          "label": "货物性质",
+          "inputs": {
+            "bc": "General Cargo",
+            "system": "普货",
+            "instruction": null
+          },
+          "accepted": "General Cargo",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "weight",
+          "label": "重量",
+          "inputs": {
+            "bc": "21900",
+            "system": "18010.000",
+            "instruction": "23910.00"
+          },
+          "accepted": null,
+          "status": "review",
+          "blocking": false
+        },
+        {
+          "field": "contract",
+          "label": "合约号",
+          "inputs": {
+            "bc": null,
+            "system": "合约-04-01",
+            "instruction": null
+          },
+          "accepted": null,
+          "status": "missing",
+          "blocking": false
+        },
+        {
+          "field": "船名",
+          "label": "船名",
+          "inputs": {
+            "mail_update": "CMA CGM ATLANTIC"
+          },
+          "accepted": "CMA CGM ATLANTIC",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "航次",
+          "label": "航次",
+          "inputs": {
+            "mail_update": "SE30Y0W19"
+          },
+          "accepted": "SE30Y0W19",
+          "status": "match",
+          "blocking": false
+        }
+      ],
+      "bc_versions": [
+        {
+          "document": "BC-04-01",
+          "created": 1793927526000,
+          "selected": true
+        }
+      ],
+      "process": "completed",
+      "source_mail": {
+        "sender": [
+          "person-04-01@example.invalid"
+        ],
+        "to": [
+          "person-04-02@example.invalid",
+          "person-04-03@example.invalid",
+          "person-04-04@example.invalid"
+        ],
+        "cc": [
+          "person-04-05@example.invalid",
+          "person-04-06@example.invalid",
+          "person-04-07@example.invalid"
+        ],
+        "sent_at": 1796348052000,
+        "order": "YP-TEST-004",
+        "so": "DEMO-BKG-004"
+      },
+      "ai": {
+        "to": [
+          "person-04-02@example.invalid"
+        ],
+        "cc": [
+          "person-04-03@example.invalid",
+          "person-04-04@example.invalid",
+          "person-04-05@example.invalid",
+          "person-04-06@example.invalid",
+          "person-04-07@example.invalid"
+        ],
+        "subject": "Re: 换船通知 / DEMO-BKG-004 / YP-TEST-004 / SHEKOU 至 NAVEGANTES",
+        "body": "您好，请查收本票预配附件，并核对以下信息。\nSO／订舱号：DEMO-BKG-004；箱型箱量：1*40HQ；船名航次：CMA CGM ATLANTIC SE30Y0W19；开船时间：2026-12-16 23:00:00\n谢谢。",
+        "attachments": [
+          {
+            "file": "附件-04-01",
+            "content": "内容-04-01",
+            "source": "BC-04-01",
+            "format": ".pdf"
+          }
+        ]
+      },
+      "human": [
+        {
+          "to": [
+            "person-04-02@example.invalid",
+            "person-04-04@example.invalid"
+          ],
+          "cc": [
+            "person-04-05@example.invalid",
+            "person-04-06@example.invalid",
+            "person-04-07@example.invalid"
+          ],
+          "subject": "DEMO-BKG-004 / YP-TEST-004 / SHEKOU 至 NAVEGANTES",
+          "body": "请查收附件 SO，核对订舱资料。SI/VGM 截止 11 月 30 日 10:00。",
+          "attachments": [
+            {
+              "file": "附件-04-02",
+              "content": "内容-04-01",
+              "source": null,
+              "format": ".pdf"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "body": "different",
+        "subject": "different",
+        "recipients": "different",
+        "attachments": "equal"
+      },
+      "evidence": [
+        {
+          "part": "recipients",
+          "field": "收件人和抄送人",
+          "kind": "recipient_difference",
+          "result": "different"
+        },
+        {
+          "part": "subject",
+          "field": "主题标识与内容",
+          "kind": "identifier_difference",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "unconfirmed",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "unconfirmed",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "unconfirmed",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "conflict",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "attachments",
+          "field": "SO覆盖",
+          "kind": "equivalent",
+          "result": "equal"
+        },
+        {
+          "part": "attachments",
+          "field": "船名航次",
+          "kind": "equivalent",
+          "result": "equal",
+          "ai": "Vessel/Voyage: | COSCO SHIPPING ARGENTINA /\nSE2040W19",
+          "human": "Vessel/Voyage: | COSCO SHIPPING ARGENTINA /\nSE2040W19"
+        },
+        {
+          "part": "attachments",
+          "field": "船期",
+          "kind": "equivalent",
+          "result": "equal",
+          "ai": "Port Of Loading: | CNSHK (SHEKOU) | ETD: | 03-Dec-2026 23:00",
+          "human": "Port Of Loading: | CNSHK (SHEKOU) | ETD: | 03-Dec-2026 23:00"
+        },
+        {
+          "part": "attachments",
+          "field": "箱型箱量",
+          "kind": "equivalent",
+          "result": "equal",
+          "ai": "Quantity: | 1 x 40'HC | HS Commodity:",
+          "human": "Quantity: | 1 x 40'HC | HS Commodity:"
+        },
+        {
+          "part": "attachments",
+          "field": "港口",
+          "kind": "equivalent",
+          "result": "equal",
+          "ai": "Port Of Loading: | CNSHK (SHEKOU) | ETD: | 03-Dec-2026 23:00\nPort Of Discharge: | BRNVT (NAVEGANTES) | Port Cut-off Date/Time: | 02-Dec-2026 05:00",
+          "human": "Port Of Loading: | CNSHK (SHEKOU) | ETD: | 03-Dec-2026 23:00\nPort Of Discharge: | BRNVT (NAVEGANTES) | Port Cut-off Date/Time: | 02-Dec-2026 05:00"
+        },
+        {
+          "part": "attachments",
+          "field": "主体名称",
+          "kind": "equivalent",
+          "result": "equal"
+        },
+        {
+          "part": "attachments",
+          "field": "附属信息",
+          "kind": "equivalent",
+          "result": "equal"
+        }
+      ]
+    },
+    {
+      "order": "YP-TEST-005",
+      "so": "DEMO-BKG-005",
+      "case": "40NOR 货物资料",
+      "historical_group_count": 1,
+      "checks": [
+        {
+          "field": "so",
+          "label": "SO／订舱号",
+          "inputs": {
+            "bc": "DEMO-BKG-005",
+            "system": "DEMO-BKG-005",
+            "instruction": null
+          },
+          "accepted": "DEMO-BKG-005",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "receipt",
+          "label": "收货地",
+          "inputs": {
+            "bc": "SHEKOU",
+            "system": "SHEKOU",
+            "instruction": null
+          },
+          "accepted": "SHEKOU",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "pol",
+          "label": "起运港",
+          "inputs": {
+            "bc": "SHEKOU",
+            "system": "SHEKOU",
+            "instruction": "Shekou"
+          },
+          "accepted": "SHEKOU",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "pod",
+          "label": "卸货港",
+          "inputs": {
+            "bc": "CALLAO",
+            "system": null,
+            "instruction": "Callao"
+          },
+          "accepted": "CALLAO",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "destination",
+          "label": "目的地",
+          "inputs": {
+            "bc": null,
+            "system": null,
+            "instruction": "Callao"
+          },
+          "accepted": null,
+          "status": "missing",
+          "blocking": false
+        },
+        {
+          "field": "containers",
+          "label": "箱型箱量",
+          "inputs": {
+            "bc": "1*40HQ",
+            "system": "1*40NOR  ",
+            "instruction": "1*40NOR"
+          },
+          "accepted": "1*40NOR",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "vessel_voyage",
+          "label": "船名航次",
+          "inputs": {
+            "bc": "MSC CALYPSO FW636E",
+            "system": "MSC CALYPSO FW636E",
+            "instruction": null
+          },
+          "accepted": "MSC CALYPSO FW636E",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "etd",
+          "label": "开船时间",
+          "inputs": {
+            "bc": "2026-10-18",
+            "system": "2026-10-19",
+            "instruction": null
+          },
+          "accepted": "2026-10-19",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "commodity",
+          "label": "品名",
+          "inputs": {
+            "bc": null,
+            "system": null,
+            "instruction": "货名-05-01"
+          },
+          "accepted": null,
+          "status": "missing",
+          "blocking": false
+        },
+        {
+          "field": "cargo_nature",
+          "label": "货物性质",
+          "inputs": {
+            "bc": null,
+            "system": "普货",
+            "instruction": null
+          },
+          "accepted": null,
+          "status": "missing",
+          "blocking": false
+        },
+        {
+          "field": "weight",
+          "label": "重量",
+          "inputs": {
+            "bc": null,
+            "system": "26300.000",
+            "instruction": "28000"
+          },
+          "accepted": null,
+          "status": "review",
+          "blocking": false
+        },
+        {
+          "field": "contract",
+          "label": "合约号",
+          "inputs": {
+            "bc": "合约-05-01",
+            "system": "合约-05-01",
+            "instruction": null
+          },
+          "accepted": "合约-05-01",
+          "status": "match",
+          "blocking": false
+        }
+      ],
+      "bc_versions": [
+        {
+          "document": "BC-05-01",
+          "created": 1793247636000,
+          "selected": false
+        },
+        {
+          "document": "BC-05-02",
+          "created": 1793256424000,
+          "selected": false
+        },
+        {
+          "document": "BC-05-03",
+          "created": 1793268133000,
+          "selected": true
+        }
+      ],
+      "process": "completed",
+      "source_mail": {
+        "sender": [
+          "person-05-01@example.invalid"
+        ],
+        "to": [
+          "person-05-02@example.invalid"
+        ],
+        "cc": [
+          "person-05-03@example.invalid",
+          "person-05-04@example.invalid"
+        ],
+        "sent_at": 1793243741000,
+        "order": "YP-TEST-005",
+        "so": "DEMO-BKG-005"
+      },
+      "ai": {
+        "to": [
+          "person-05-02@example.invalid"
+        ],
+        "cc": [
+          "person-05-03@example.invalid",
+          "person-05-04@example.invalid",
+          "person-05-05@example.invalid"
+        ],
+        "subject": "Re: DEMO-BKG-005 / YP-TEST-005 / SHEKOU 至 CALLAO",
+        "body": "您好，请查收本票预配附件，并核对以下信息。\nSO／订舱号：DEMO-BKG-005；收货地：SHEKOU；起运港：SHEKOU；卸货港：CALLAO；箱型箱量：1*40NOR；船名航次：MSC CALYPSO FW636E；开船时间：2026-10-19\n谢谢。",
+        "attachments": [
+          {
+            "file": "附件-05-01",
+            "content": "内容-05-01",
+            "source": "BC-05-03",
+            "format": ".pdf"
+          }
+        ]
+      },
+      "human": [
+        {
+          "to": [
+            "person-05-02@example.invalid"
+          ],
+          "cc": [
+            "person-05-03@example.invalid",
+            "person-05-04@example.invalid"
+          ],
+          "subject": "DEMO-BKG-005 / YP-TEST-005 / SHEKOU 至 CALLAO",
+          "body": "请查收 40NOR 订舱资料。总重 27.8 吨，纸箱包装。",
+          "attachments": []
+        }
+      ],
+      "expected": {
+        "body": "different",
+        "subject": "equal",
+        "recipients": "different",
+        "attachments": "different"
+      },
+      "evidence": [
+        {
+          "part": "recipients",
+          "field": "收件人和抄送人",
+          "kind": "recipient_difference",
+          "result": "different"
+        },
+        {
+          "part": "subject",
+          "field": "主题标识与内容",
+          "kind": "equivalent",
+          "result": "equal"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "partial",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "ai_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "human_only",
+          "result": "different"
+        },
+        {
+          "part": "attachments",
+          "field": "SO覆盖",
+          "kind": "attachment_difference",
+          "result": "different"
+        },
+        {
+          "part": "attachments",
+          "field": "船名航次",
+          "kind": "attachment_difference",
+          "result": "different",
+          "ai": "船名/航次: | MSC CALYPSO   /   FW636E | PROFORMA ETD: | 19-Oct-2026",
+          "human": "未见完整值"
+        },
+        {
+          "part": "attachments",
+          "field": "船期",
+          "kind": "attachment_difference",
+          "result": "different",
+          "ai": "PROFORMA ETA: | 18-Oct-2026\n船名/航次: | MSC CALYPSO   /   FW636E | PROFORMA ETD: | 19-Oct-2026",
+          "human": "未见完整值"
+        },
+        {
+          "part": "attachments",
+          "field": "箱型箱量",
+          "kind": "attachment_difference",
+          "result": "different",
+          "ai": "柜型/数量: | 40' HIGH CUBE REEFER | (不随船期变动)",
+          "human": "未见完整值"
+        },
+        {
+          "part": "attachments",
+          "field": "港口",
+          "kind": "attachment_difference",
+          "result": "different",
+          "ai": "装货港: | SHEKOU;CHINA\n卸货港: | CALLAO;PERU",
+          "human": "未见完整值"
+        },
+        {
+          "part": "attachments",
+          "field": "主体名称",
+          "kind": "attachment_difference",
+          "result": "different"
+        },
+        {
+          "part": "attachments",
+          "field": "附属信息",
+          "kind": "unconfirmed",
+          "result": "different"
+        }
+      ]
+    },
+    {
+      "order": "YP-TEST-006",
+      "so": "DEMO-BKG-006",
+      "case": "四版 BC 与实发附件",
+      "historical_group_count": 29,
+      "checks": [
+        {
+          "field": "so",
+          "label": "SO／订舱号",
+          "inputs": {
+            "bc": "DEMO-BKG-006",
+            "system": "DEMO-BKG-006",
+            "instruction": null
+          },
+          "accepted": "DEMO-BKG-006",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "receipt",
+          "label": "收货地",
+          "inputs": {
+            "bc": null,
+            "system": "SHEKOU",
+            "instruction": null
+          },
+          "accepted": null,
+          "status": "missing",
+          "blocking": false
+        },
+        {
+          "field": "pol",
+          "label": "起运港",
+          "inputs": {
+            "bc": "SHEKOU",
+            "system": "SHEKOU",
+            "instruction": "SHEKOU"
+          },
+          "accepted": "SHEKOU",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "pod",
+          "label": "卸货港",
+          "inputs": {
+            "bc": "KINGSTON",
+            "system": null,
+            "instruction": "KINGSTON"
+          },
+          "accepted": "KINGSTON",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "destination",
+          "label": "目的地",
+          "inputs": {
+            "bc": null,
+            "system": null,
+            "instruction": "KINGSTON"
+          },
+          "accepted": null,
+          "status": "missing",
+          "blocking": false
+        },
+        {
+          "field": "containers",
+          "label": "箱型箱量",
+          "inputs": {
+            "bc": "1*45HC",
+            "system": "1*45HQ  ",
+            "instruction": "1*45HQ"
+          },
+          "accepted": "1*45HC",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "vessel_voyage",
+          "label": "船名航次",
+          "inputs": {
+            "bc": "CMA CGM ASINI FDX0Q0N19",
+            "system": "CMA CGM ASINI FDX0Q0N19",
+            "instruction": null,
+            "mail_update": "CMA CGM ASINI FDX0Q0N19"
+          },
+          "accepted": "CMA CGM ASINI FDX0Q0N19",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "etd",
+          "label": "开船时间",
+          "inputs": {
+            "bc": "2026-12-09",
+            "system": "2026-12-09",
+            "instruction": null,
+            "mail_update": "2026-12-09 19:00:00"
+          },
+          "accepted": "2026-12-09 19:00:00",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "commodity",
+          "label": "品名",
+          "inputs": {
+            "bc": "货名-06-01",
+            "system": null,
+            "instruction": "货名-06-02"
+          },
+          "accepted": null,
+          "status": "review",
+          "blocking": false
+        },
+        {
+          "field": "cargo_nature",
+          "label": "货物性质",
+          "inputs": {
+            "bc": null,
+            "system": "普货",
+            "instruction": null
+          },
+          "accepted": null,
+          "status": "missing",
+          "blocking": false
+        },
+        {
+          "field": "weight",
+          "label": "重量",
+          "inputs": {
+            "bc": "19.7",
+            "system": "27845.820",
+            "instruction": "25000"
+          },
+          "accepted": null,
+          "status": "review",
+          "blocking": false
+        },
+        {
+          "field": "contract",
+          "label": "合约号",
+          "inputs": {
+            "bc": null,
+            "system": "合约-06-01",
+            "instruction": null
+          },
+          "accepted": null,
+          "status": "missing",
+          "blocking": false
+        },
+        {
+          "field": "船名",
+          "label": "船名",
+          "inputs": {
+            "mail_update": "CMA CGM ASINI"
+          },
+          "accepted": "CMA CGM ASINI",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "航次",
+          "label": "航次",
+          "inputs": {
+            "mail_update": "FDX0Q0N19"
+          },
+          "accepted": "FDX0Q0N19",
+          "status": "match",
+          "blocking": false
+        }
+      ],
+      "bc_versions": [
+        {
+          "document": "BC-06-01",
+          "created": 1793667278000,
+          "selected": false
+        },
+        {
+          "document": "BC-06-02",
+          "created": 1796035048000,
+          "selected": false
+        },
+        {
+          "document": "BC-06-03",
+          "created": 1796046576000,
+          "selected": false
+        },
+        {
+          "document": "BC-06-04",
+          "created": 1796046604000,
+          "selected": true
+        }
+      ],
+      "process": "completed",
+      "source_mail": {
+        "sender": [
+          "person-06-01@example.invalid"
+        ],
+        "to": [
+          "person-06-02@example.invalid",
+          "person-06-03@example.invalid"
+        ],
+        "cc": [
+          "person-06-04@example.invalid",
+          "person-06-05@example.invalid",
+          "person-06-06@example.invalid"
+        ],
+        "sent_at": 1796004012000,
+        "order": "YP-TEST-006",
+        "so": "DEMO-BKG-006"
+      },
+      "ai": {
+        "to": [
+          "person-06-03@example.invalid"
+        ],
+        "cc": [
+          "person-06-02@example.invalid",
+          "person-06-04@example.invalid",
+          "person-06-05@example.invalid",
+          "person-06-06@example.invalid"
+        ],
+        "subject": "Re: 提单 COPY / 补料及 VGM / DEMO-BKG-006 / YP-TEST-006 / SHEKOU 至 KINGSTON",
+        "body": "您好，请查收本票预配附件，并核对以下信息。\nSO／订舱号：DEMO-BKG-006；起运港：SHEKOU；卸货港：KINGSTON；箱型箱量：1*45HC；船名航次：CMA CGM ASINI FDX0Q0N19；开船时间：2026-12-09 19:00:00\n谢谢。",
+        "attachments": [
+          {
+            "file": "附件-06-01",
+            "content": "内容-06-01",
+            "source": "BC-06-04",
+            "format": ".pdf"
+          }
+        ]
+      },
+      "human": [
+        {
+          "to": [
+            "person-06-03@example.invalid"
+          ],
+          "cc": [
+            "person-06-05@example.invalid",
+            "person-06-06@example.invalid",
+            "person-06-07@example.invalid",
+            "person-06-04@example.invalid"
+          ],
+          "subject": "DEMO-BKG-006 / YP-TEST-006 / SHEKOU 至 KINGSTON",
+          "body": "请于 11 月 27 日 10:00 前提供一次性补料及 VGM。请提供六位 HS 编码，并注明出单方式。",
+          "attachments": [
+            {
+              "file": "附件-06-02",
+              "content": "内容-06-02",
+              "source": null,
+              "format": ".pdf"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "body": "different",
+        "subject": "different",
+        "recipients": "different",
+        "attachments": "different"
+      },
+      "evidence": [
+        {
+          "part": "recipients",
+          "field": "收件人和抄送人",
+          "kind": "recipient_difference",
+          "result": "different"
+        },
+        {
+          "part": "subject",
+          "field": "主题标识与内容",
+          "kind": "identifier_difference",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "unconfirmed",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "unconfirmed",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "unconfirmed",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "unconfirmed",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "unconfirmed",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "正文条款",
+          "kind": "unconfirmed",
+          "result": "different"
+        },
+        {
+          "part": "attachments",
+          "field": "SO覆盖",
+          "kind": "attachment_difference",
+          "result": "different"
+        },
+        {
+          "part": "attachments",
+          "field": "船名航次",
+          "kind": "attachment_difference",
+          "result": "different",
+          "ai": "Vessel/Voyage: | CMA CGM ASINI / FDX0Q0N19",
+          "human": "Vessel/Voyage: | CMA CGM CAPE COD / PEX0D0E19"
+        },
+        {
+          "part": "attachments",
+          "field": "船期",
+          "kind": "attachment_difference",
+          "result": "different",
+          "ai": "Port of Loading: | CNSHK | ( SHEKOU ) | ETD: | 09-DEC-2026 21:00",
+          "human": "Port Of Loading: | CNSHK (SHEKOU) | ETD: | 30-Nov-2026 19:00"
+        },
+        {
+          "part": "attachments",
+          "field": "箱型箱量",
+          "kind": "attachment_difference",
+          "result": "different",
+          "ai": "45HC | GP HIGH CUBE | X1 | 19.7",
+          "human": "Quantity: | 1 x 45'HC | HS Commodity:"
+        },
+        {
+          "part": "attachments",
+          "field": "港口",
+          "kind": "attachment_difference",
+          "result": "different",
+          "ai": "Port of Loading: | CNSHK | ( SHEKOU ) | ETD: | 09-DEC-2026 21:00\nPort of Discharge: | JMKIN | ( KINGSTON ) | Booking Pty. Ref.: | DEMO-REF",
+          "human": "Port Of Loading: | CNSHK (SHEKOU) | ETD: | 30-Nov-2026 19:00\nPort Of Discharge: | JMKIN (KINGSTON) | Port Cut-off Date/Time: | 28-Nov-2026 07:00"
+        },
+        {
+          "part": "attachments",
+          "field": "主体名称",
+          "kind": "attachment_difference",
+          "result": "different"
+        },
+        {
+          "part": "attachments",
+          "field": "附属信息",
+          "kind": "unconfirmed",
+          "result": "different"
+        },
+        {
+          "part": "attachments",
+          "field": "附属信息",
+          "kind": "unconfirmed",
+          "result": "different"
+        },
+        {
+          "part": "body",
+          "field": "人工当次正文",
+          "kind": "unconfirmed",
+          "result": "different"
+        }
+      ],
+      "attachment_vessel": {
+        "ai": "Vessel/Voyage: | CMA CGM ASINI / FDX0Q0N19",
+        "human": "Vessel/Voyage: | CMA CGM CAPE COD / PEX0D0E19"
+      }
+    },
+    {
+      "order": "YP-TEST-007",
+      "so": "DEMO-BKG-007",
+      "case": "三方核对待确认",
+      "historical_group_count": null,
+      "checks": [
+        {
+          "field": "so",
+          "label": "SO／订舱号",
+          "inputs": {
+            "bc": "DEMO-BKG-007",
+            "system": "DEMO-BKG-007",
+            "instruction": null
+          },
+          "accepted": "DEMO-BKG-007",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "receipt",
+          "label": "收货地",
+          "inputs": {
+            "bc": "YANTIAN",
+            "system": "YANTIAN",
+            "instruction": null
+          },
+          "accepted": "YANTIAN",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "pol",
+          "label": "起运港",
+          "inputs": {
+            "bc": "YANTIAN",
+            "system": "YANTIAN",
+            "instruction": "YANTIAN"
+          },
+          "accepted": "YANTIAN",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "pod",
+          "label": "卸货港",
+          "inputs": {
+            "bc": "IQUIQUE",
+            "system": null,
+            "instruction": "IQUIQUE"
+          },
+          "accepted": "IQUIQUE",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "destination",
+          "label": "目的地",
+          "inputs": {
+            "bc": "IQUIQUE",
+            "system": null,
+            "instruction": "IQUIQUE"
+          },
+          "accepted": "IQUIQUE",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "containers",
+          "label": "箱型箱量",
+          "inputs": {
+            "bc": "1*40HQ",
+            "system": "1*40HQ  ",
+            "instruction": "1*40HQ"
+          },
+          "accepted": "1*40HQ",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "vessel_voyage",
+          "label": "船名航次",
+          "inputs": {
+            "bc": "MANZANILLO EXPRESS 2648E",
+            "system": "MANZANILLO EXPRESS 2648E",
+            "instruction": null
+          },
+          "accepted": "MANZANILLO EXPRESS 2648E",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "etd",
+          "label": "开船时间",
+          "inputs": {
+            "bc": "2026-11-26",
+            "system": "2026-12-02",
+            "instruction": null
+          },
+          "accepted": null,
+          "status": "conflict",
+          "blocking": true
+        },
+        {
+          "field": "commodity",
+          "label": "品名",
+          "inputs": {
+            "bc": "货名-07-01",
+            "system": null,
+            "instruction": "货名-07-02"
+          },
+          "accepted": "货名-07-02",
+          "status": "match",
+          "blocking": false
+        },
+        {
+          "field": "cargo_nature",
+          "label": "货物性质",
+          "inputs": {
+            "bc": null,
+            "system": "普货",
+            "instruction": null
+          },
+          "accepted": null,
+          "status": "missing",
+          "blocking": false
+        },
+        {
+          "field": "weight",
+          "label": "重量",
+          "inputs": {
+            "bc": null,
+            "system": "11663.920",
+            "instruction": "6000"
+          },
+          "accepted": null,
+          "status": "review",
+          "blocking": false
+        },
+        {
+          "field": "contract",
+          "label": "合约号",
+          "inputs": {
+            "bc": "合约-07-01",
+            "system": "合约-07-01",
+            "instruction": null
+          },
+          "accepted": "合约-07-01",
+          "status": "match",
+          "blocking": false
+        }
+      ],
+      "bc_versions": [
+        {
+          "document": "BC-07-01",
+          "created": 1795423841000,
+          "selected": false
+        },
+        {
+          "document": "BC-07-02",
+          "created": 1795510937000,
+          "selected": true
+        }
+      ],
+      "process": "local_only",
+      "source_mail": {
+        "sender": [
+          "person-07-01@example.invalid"
+        ],
+        "to": [
+          "person-07-02@example.invalid",
+          "person-07-03@example.invalid",
+          "person-07-04@example.invalid",
+          "person-07-05@example.invalid",
+          "person-07-06@example.invalid",
+          "person-07-07@example.invalid"
+        ],
+        "cc": [
+          "person-07-08@example.invalid",
+          "person-07-09@example.invalid"
+        ],
+        "sent_at": 1796036281000,
+        "order": "YP-TEST-007",
+        "so": "DEMO-BKG-007"
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "SZ-DEMO-001",
+    "title": "外配同行 · 分段船期与货描、重量核实",
+    "file": "SZ-DEMO-001/case.json"
+  },
+  {
+    "id": "SZ-DEMO-002",
+    "title": "AI 订舱 · 高柜写法一致，船期相差一天",
+    "file": "SZ-DEMO-002/case.json"
+  },
+  {
+    "id": "SZ-DEMO-003",
+    "title": "Agent 订舱 · 多版 BC 与人工实发对比",
+    "file": "SZ-DEMO-003/case.json"
+  }
+]

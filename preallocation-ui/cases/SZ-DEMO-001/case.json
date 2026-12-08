@@ -1,0 +1,120 @@
+{
+  "id": "SZ-DEMO-001",
+  "so": "DEMOSO260001",
+  "title": "外配同行 · 分段船期与货描、重量核实",
+  "fields": [
+    {
+      "field": "so",
+      "label": "SO／订舱号",
+      "instruction": "未填写",
+      "system": "DEMOSO260001",
+      "bc": "DEMOSO260001"
+    },
+    {
+      "field": "receipt",
+      "label": "收货地",
+      "instruction": "未填写",
+      "system": "—",
+      "bc": "From：Nansha New Port, Guangdong, China（原件未单列 Place of Receipt）"
+    },
+    {
+      "field": "pol",
+      "label": "起运港",
+      "instruction": "NANSHA,CN",
+      "system": "NANSHA, CHINA,CNNSA",
+      "bc": "GZ Oceangate Container Terminal"
+    },
+    {
+      "field": "pod",
+      "label": "卸货港",
+      "instruction": "LAZARO CARDENAS,MX",
+      "system": "LAZARO CARDENAS, MEXICO, MXLZC",
+      "bc": "APM Terminals Lazaro Cardenas"
+    },
+    {
+      "field": "destination",
+      "label": "目的地",
+      "instruction": "LAZARO CARDENAS,MX",
+      "system": "系统目的港：LAZARO CARDENAS, MEXICO, MXLZC",
+      "bc": "To：Lazaro Cardenas, Michoacan de Ocampo, Mexico（原件未单列 Place of Delivery）"
+    },
+    {
+      "field": "containers",
+      "label": "箱型箱量",
+      "instruction": "1*40HQ",
+      "system": "1*40HQ",
+      "bc": "1 × 40 DRY，高 9′6″"
+    },
+    {
+      "field": "vessel_voyage",
+      "label": "船名航次",
+      "instruction": "未填写",
+      "system": "CHANG LI / 643N",
+      "bc": "首段 CHANG LI / 643N；第二段 MAERSK EL ALTO / 644E"
+    },
+    {
+      "field": "etd",
+      "label": "开船时间",
+      "instruction": "2026-10-29",
+      "system": "2026-10-29 00:00",
+      "bc": "首段 2026-10-29；第二段 2026-11-07"
+    },
+    {
+      "field": "commodity",
+      "label": "品名",
+      "instruction": "胶带 / TAPE（HS 481141）",
+      "system": "胶带 / TAPE（HS 481141）",
+      "bc": "Furniture, nos"
+    },
+    {
+      "field": "cargo_nature",
+      "label": "货物性质",
+      "instruction": "未声明",
+      "system": "普货",
+      "bc": "未声明"
+    },
+    {
+      "field": "weight",
+      "label": "重量",
+      "instruction": "23,000 KGS",
+      "system": "23,000 KG",
+      "bc": "15,000 KGS"
+    },
+    {
+      "field": "contract",
+      "label": "合约号",
+      "instruction": "未填写",
+      "system": "—",
+      "bc": "未列明编号"
+    }
+  ],
+  "documents": {
+    "bc": "bc.pdf",
+    "instruction": "instruction.xlsx",
+    "system": "system.json"
+  },
+  "source_mail": {
+    "subject": "回复: 水单   SO#DEMOSO260001   示例客户订舱  SZ-DEMO-001 /NANSHA, CHINA   TO LAZARO CARDENAS, MEXICO  /BY MSK/1*40HQ /ETD10.29 / 电商舱位 ----外配示例同行",
+    "sender": [
+      "contact1@example.com"
+    ],
+    "to": [
+      "contact2@example.com",
+      "contact3@example.com"
+    ],
+    "cc": [
+      "contact4@example.com",
+      "contact5@example.com"
+    ],
+    "excerpt": "dear\r\n\r\n水单收到\r\n谢谢\r\n\r\n\r\n\r\n\r\n"
+  },
+  "bc_versions": [
+    {
+      "version": 1,
+      "created_at": 1792722414000,
+      "selected": true,
+      "file": "bc.pdf"
+    }
+  ],
+  "assessment": "同一航程有两段船名航次。托书与系统均为胶带、23,000 KG，BC 为家具、15,000 KGS，保留核实项。"
+}

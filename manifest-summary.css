@@ -1,0 +1,101 @@
+.workbench-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(280px, 2.6fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.summary-card {
+  min-width: 0;
+  border: 1px solid #dfe7eb;
+  border-radius: 8px;
+  background: #fff;
+  color: #284750;
+}
+.summary-metric {
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 7px;
+  cursor: pointer;
+}
+.summary-metric > span,
+.summary-filing > span {
+  color: #687e87;
+  font-size: 12px;
+}
+.summary-metric > strong {
+  font-size: 27px;
+  line-height: 1.2;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.summary-exceptions > strong {
+  color: #b54840;
+}
+.summary-filing {
+  padding: 10px 12px;
+}
+.summary-filing-row {
+  display: grid;
+  grid-template-columns: 35px repeat(3, 1fr);
+  align-items: center;
+  gap: 3px;
+  min-height: 28px;
+}
+.summary-filing-row > strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+.summary-status {
+  border: 0;
+  padding: 5px 3px;
+  background: transparent;
+  border-radius: 4px;
+  font-size: 11px;
+  color: #45616b;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.summary-status b {
+  font-size: 14px;
+  font-weight: 600;
+  margin-left: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.summary-status[aria-label$="· 完成"] {
+  color: #176f61;
+}
+.summary-metric:hover,
+.summary-status:hover {
+  background: #f3f9f6;
+}
+.workbench-summary [aria-pressed="true"] {
+  background: #edf7f2;
+  box-shadow: inset 0 0 0 1px #247c69;
+}
+.workbench-summary button:disabled {
+  cursor: default;
+}
+@container workbench (max-width: 720px) {
+  .workbench-summary {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .summary-filing {
+    grid-column: 1 / -1;
+  }
+}
+@container workbench (max-width: 430px) {
+  .workbench-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .summary-filing-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .summary-filing-row > strong {
+    grid-column: 1 / -1;
+    margin-top: 6px;
+  }
+}

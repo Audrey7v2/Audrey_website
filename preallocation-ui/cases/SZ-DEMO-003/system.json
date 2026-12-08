@@ -1,0 +1,15 @@
+{
+  "so": "DEMOSO260003",
+  "receipt": "SHEKOU, CHINA, CNSHK",
+  "pol": "SHEKOU, CHINA,CNSHK",
+  "pod": "KINGSTON, JAMAICA, JMKIN",
+  "destination": "系统目的港：KINGSTON, JAMAICA, JMKIN",
+  "containers": "1*45HQ",
+  "vessel_voyage": "CMA CGM ASINI/FDX0Q0N19",
+  "etd": "2026-12-09 19:00(人工填写)",
+  "commodity": "ALUMINIUM PROFILES / FREIGHT PREPAID / *GUANGDONG, CHINA",
+  "cargo_nature": "普货",
+  "weight": "27845.820 KG",
+  "contract": "DEMO-SQ-03",
+  "order_no": "SZ-DEMO-003"
+}

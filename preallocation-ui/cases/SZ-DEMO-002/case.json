@@ -1,0 +1,123 @@
+{
+  "id": "SZ-DEMO-002",
+  "so": "DEMOSO260002",
+  "title": "AI 订舱 · 高柜写法一致，船期相差一天",
+  "fields": [
+    {
+      "field": "so",
+      "label": "SO／订舱号",
+      "instruction": "未提取到明确值",
+      "system": "DEMOSO260002",
+      "bc": "DEMOSO260002"
+    },
+    {
+      "field": "receipt",
+      "label": "收货地",
+      "instruction": "未提取到明确值",
+      "system": "YANTIAN, CHINA, CNYTN",
+      "bc": "YANTIAN, CHINA,PEOPLE'S REPUBLIC OF CHINA"
+    },
+    {
+      "field": "pol",
+      "label": "起运港",
+      "instruction": "YANTIAN",
+      "system": "YANTIAN, CHINA,CNYTN",
+      "bc": "YANTIAN, CHINA,PEOPLE'S REPUBLIC OF CHINA"
+    },
+    {
+      "field": "pod",
+      "label": "卸货港",
+      "instruction": "MANZANILLO,MEXICO",
+      "system": "MANZANILLO, MEXICO, MXZLO",
+      "bc": "MANZANILLO,MEXICO"
+    },
+    {
+      "field": "destination",
+      "label": "目的地",
+      "instruction": "Place of Delivery：MANZANILLO,MEXICO；Final Destination 栏空白",
+      "system": "系统目的港：MANZANILLO, MEXICO, MXZLO",
+      "bc": "MANZANILLO,MEXICO"
+    },
+    {
+      "field": "containers",
+      "label": "箱型箱量",
+      "instruction": "1*40HC",
+      "system": "1*40HQ",
+      "bc": "1 /40' HI-CUBE"
+    },
+    {
+      "field": "vessel_voyage",
+      "label": "船名航次",
+      "instruction": "未提取到明确值",
+      "system": "EVER LEADING/0814-086E",
+      "bc": "EVER LEADING 0814-086E"
+    },
+    {
+      "field": "etd",
+      "label": "开船时间",
+      "instruction": "2026-12-17 00:00:00（原栏名：船期）",
+      "system": "2026-12-16 00:00(人工填写)",
+      "bc": "2026/12/16"
+    },
+    {
+      "field": "commodity",
+      "label": "品名",
+      "instruction": "RAW MATERIALS AND ACCESSORIES（同一货描栏另写“普货”）",
+      "system": "中文品名 普货；英文品名 RAW MATERIALS AND ACCESSORIES",
+      "bc": "940161-CHAIRS, OF WOOD, UPHOLSTERED"
+    },
+    {
+      "field": "cargo_nature",
+      "label": "货物性质",
+      "instruction": "普货",
+      "system": "普货",
+      "bc": "(NON-HAZARDOUS)"
+    },
+    {
+      "field": "weight",
+      "label": "重量",
+      "instruction": "2710.0KGS",
+      "system": "2710.000 KG",
+      "bc": "9,000.00（GWT；该栏未标单位）"
+    },
+    {
+      "field": "contract",
+      "label": "合约号",
+      "instruction": "未提取到明确值",
+      "system": "DEMO-SQ-02",
+      "bc": "DEMO-SQ-02"
+    }
+  ],
+  "documents": {
+    "bc": "bc.pdf",
+    "instruction": "instruction.pdf",
+    "system": "system.json"
+  },
+  "source_mail": {
+    "subject": "DEMOSO260002   SZ-DEMO-002   外配示例客户 EMC YANTIAN-MANZANILLO,MEXICO 1*40HQ // PO-DEMO-002 保柜  ETD:12.16",
+    "sender": [
+      "contact1@example.com"
+    ],
+    "to": [
+      "contact2@example.com",
+      "contact3@example.com",
+      "contact4@example.com"
+    ],
+    "cc": [
+      "contact5@example.com",
+      "contact6@example.com",
+      "contact7@example.com",
+      "contact8@example.com"
+    ],
+    "excerpt": "Dear Client\n由于船期更新，主题船舶ETA时间更新为2026-12-16\n截关时间更新如下：\nCY CLOSING: 2026-12-15 12:00\nVOUCHER CUT: 2026-12-15 17:00\nVGM CUT: 2026-12-15 12:00\nSI CUT: 2026-12-12 12:00"
+  },
+  "bc_versions": [
+    {
+      "version": 1,
+      "created_at": 1794804039000,
+      "selected": true,
+      "file": "bc.pdf"
+    }
+  ],
+  "assessment": "40HC、40HQ 和 HI-CUBE 表达一致。托书的船期比系统与 BC 晚一天，品名及重量也有差异。"
+}

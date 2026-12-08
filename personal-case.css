@@ -1,0 +1,8 @@
+.demo, .case-material { max-width: 960px; margin: 48px auto; padding: 0 24px; }
+.demo section { border-top: 2px solid #547687; padding: 28px 0; }
+.demo select, .demo textarea, .demo button { font: inherit; padding: 9px; max-width: 100%; box-sizing: border-box; }
+.demo textarea { width: 100%; margin-top: 8px; }
+.demo button { cursor: pointer; background: #184b5c; color: white; border: 0; }
+.flow { display: flex; flex-wrap: wrap; gap: 12px; list-style: none; padding: 0; }
+.flow li { padding: 10px 0; border-bottom: 2px solid #75929d; }
+.flow li:not(:last-child)::after { content: " →"; color: #527787; }

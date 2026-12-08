@@ -1,0 +1,169 @@
+{
+  "id": "SZ-DEMO-003",
+  "so": "DEMOSO260003",
+  "title": "Agent 订舱 · 多版 BC 与人工实发对比",
+  "fields": [
+    {
+      "field": "so",
+      "label": "SO／订舱号",
+      "instruction": "未提取到明确值",
+      "system": "DEMOSO260003",
+      "bc": "DEMOSO260003"
+    },
+    {
+      "field": "receipt",
+      "label": "收货地",
+      "instruction": "未提取到明确值",
+      "system": "SHEKOU, CHINA, CNSHK",
+      "bc": "未提取到明确值"
+    },
+    {
+      "field": "pol",
+      "label": "起运港",
+      "instruction": "SHEKOU",
+      "system": "SHEKOU, CHINA,CNSHK",
+      "bc": "CNSHK (SHEKOU)"
+    },
+    {
+      "field": "pod",
+      "label": "卸货港",
+      "instruction": "KINGSTON,牙买加",
+      "system": "KINGSTON, JAMAICA, JMKIN",
+      "bc": "JMKIN (KINGSTON)"
+    },
+    {
+      "field": "destination",
+      "label": "目的地",
+      "instruction": "KINGSTON,牙买加",
+      "system": "系统目的港：KINGSTON, JAMAICA, JMKIN",
+      "bc": "未提取到明确值"
+    },
+    {
+      "field": "containers",
+      "label": "箱型箱量",
+      "instruction": "1X45HQ",
+      "system": "1*45HQ",
+      "bc": "1 x 45'HC"
+    },
+    {
+      "field": "vessel_voyage",
+      "label": "船名航次",
+      "instruction": "未注明船名或航次（BY CMA 为船公司）",
+      "system": "CMA CGM ASINI/FDX0Q0N19",
+      "bc": "CMA CGM CAPE COD / PEX0D0E19"
+    },
+    {
+      "field": "etd",
+      "label": "开船时间",
+      "instruction": "ETD:11.30",
+      "system": "2026-12-09 19:00(人工填写)",
+      "bc": "30-Nov-2026 19:00"
+    },
+    {
+      "field": "commodity",
+      "label": "品名",
+      "instruction": "ALUMINIUM PROFILES",
+      "system": "ALUMINIUM PROFILES / FREIGHT PREPAID / *GUANGDONG, CHINA",
+      "bc": "Wooden furniture for offices (（原文止于左括号）"
+    },
+    {
+      "field": "cargo_nature",
+      "label": "货物性质",
+      "instruction": "未提取到明确值",
+      "system": "普货",
+      "bc": "Hazardous: N（非危险品）"
+    },
+    {
+      "field": "weight",
+      "label": "重量",
+      "instruction": "25000KG/HQ",
+      "system": "27845.820 KG",
+      "bc": "19700 KGM"
+    },
+    {
+      "field": "contract",
+      "label": "合约号",
+      "instruction": "未提取到明确值",
+      "system": "DEMO-SQ-03",
+      "bc": "DEMO-SQ-03"
+    }
+  ],
+  "documents": {
+    "bc": "bc.pdf",
+    "instruction": "instruction.pdf",
+    "system": "system.json"
+  },
+  "source_mail": {
+    "subject": "提单COPY// 补料+VGM 回复: 回复: DEMOSO260003   SZ-DEMO-003 SHEKOU TO KINGTON 1X45HQ BY CMA PO-DEMO-003 示例客户  普柜",
+    "sender": [
+      "contact1@example.com"
+    ],
+    "to": [
+      "contact2@example.com",
+      "contact3@example.com"
+    ],
+    "cc": [
+      "contact4@example.com",
+      "contact5@example.com",
+      "contact6@example.com"
+    ],
+    "excerpt": "Dear Valued Customer,\nWe regret to inform you that due to unforeseeable upsurge in port (CNSHK),"
+  },
+  "bc_versions": [
+    {
+      "version": 1,
+      "created_at": 1793667278000,
+      "selected": false,
+      "file": "bc-v1.pdf"
+    },
+    {
+      "version": 2,
+      "created_at": 1796035048000,
+      "selected": false,
+      "file": "bc-v2.pdf"
+    },
+    {
+      "version": 3,
+      "created_at": 1796046576000,
+      "selected": false,
+      "file": "bc-v3.pdf"
+    },
+    {
+      "version": 4,
+      "created_at": 1796046604000,
+      "selected": true,
+      "file": "bc-v4.pdf"
+    }
+  ],
+  "ai": {
+    "to": [
+      "contact3@example.com"
+    ],
+    "cc": [
+      "contact2@example.com",
+      "contact4@example.com",
+      "contact5@example.com",
+      "contact6@example.com"
+    ],
+    "subject": "Re: 提单COPY// 补料+VGM 回复: 回复: DEMOSO260003   SZ-DEMO-003 SHEKOU TO KINGTON 1X45HQ BY CMA PO-DEMO-003 示例客户  普柜",
+    "body": "您好，\n\n请查收本票预配SO附件，并核对以下信息：\n\nDEMOSO260003\nSO／订舱号：DEMOSO260003；起运港：SHEKOU；卸货港：KINGSTON；箱型箱量：1*45HC；船名航次：CMA CGM ASINI FDX0Q0N19；开船时间：2026-12-09 19:00:00\n\n请留意以下要求：\n1. ·可以SW 和电放，不能目放\n2. ·第二通知人放货描\n3. ·CMA-VGM收费要求:\n费用触发条件：\n不得超过+/-5%或1吨(两者取其小者),且总重量不超过集装箱最大核准载重量\n影响及罚金情况:\n海事抽查，影响柜子装船\n晚发会有不上船的风险\n4. ·PART单：收货人一样，可以一柜两单，出单方式要一致，但是不能做SWB\n5. ·提单默认不显示付款方式FREIGHT PREPAID/FREIGHT COLLCET，\n如需显示，烦请自行添加在品名处,\n\n谢谢。",
+    "excerpt": false,
+    "attachment": "ai.pdf"
+  },
+  "human": {
+    "to": [
+      "contact3@example.com"
+    ],
+    "cc": [
+      "contact5@example.com",
+      "contact6@example.com",
+      "contact7@example.com",
+      "contact4@example.com"
+    ],
+    "subject": "DEMOSO260003   SZ-DEMO-003 SHEKOU TO KINGTON 1X45HQ BY CMA PO-DEMO-003 示例客户  普柜",
+    "body": "Dear Client\r\n\r\nSO如附件，最迟是请11/27  10:00  前提供一次性补料&VGM，\r\n\r\n如有任何疑问，请及时告知~谢谢\r\n\r\n出单方式:正本/电放/SWB(如需安排请提供一个工作日申请)\r\n补料注意事项：\r\n1.请提供6位数的HS CODE ,可只提供不显示\r\n2.出单方式，付款方式（付HK，开票或折算币种）\r\n3.自13-OCT-2021 开始，CMA提单都不会再自动加显FREIGHT clause了，之后的提单如果贵司需要显示\"FREIGHT PREPAID\"或\"FREIGHT COLLECT\"，请在补料时与品名一并提供在货描处，如没有要求填写，我司默认不显示，后期改单的话会有改单费产生\r\n4.CEE和NOT都需本地, 完整的地址/电话号码/联系人，收货人地址必须显示，电话以及联系人必须提供，可以不显示\r\n5.货描必须显示详细品名，不可以只显示“Personal effects”",
+    "excerpt": true,
+    "attachment": "human.pdf"
+  },
+  "assessment": "人工实发为两页，船名 CMA CGM CAPE COD；AI 副本为一页，船名 CMA CGM ASINI。人工正文列明 11 月 27 日 10:00 的补料及 VGM 截止时间。"
+}
