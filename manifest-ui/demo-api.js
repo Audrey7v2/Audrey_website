@@ -57,7 +57,15 @@ function row(s,r=s.runs[0]){
 function comparison(s,r){
  const specs=s.content_fields.map(field=>field==='hs_code'?['content','HS 编码','空','740311']:['content','空箱重量','空','六个箱均已填写']);
  const differences=specs.map(([category,title,ai,human],i)=>({id:'m:'+i,kind:s.content_fields[i]==='tare_weight'?'vgm':'m',field:s.content_fields[i],title,category,ai,human,change:'changed',ai_location:'page:1/'+title,human_location:'page:1/'+title,ai_fragments:[{text:ai,changed:category==='content'}],human_fragments:[{text:human,changed:category==='content'}]}));
- return {id:'result-'+r.id,state:'completed',created_at:r.created_at,coverage:{m:'已比较双方最新有效版本',vgm:s.scenario==='self'?'客户自行申报，本轮未保存':'已核对本轮 VGM'},version_ids:['m-ai','m-human'],content_count:differences.length,normal_count:0,format_count:0,unresolved_count:0,differences,groups:differences.map(d=>({...d,situation:'different',boxes:[],difference_ids:[d.id]}))};
+ const groups=differences.map(d=>({...d,situation:'ai_empty',boxes:[],difference_ids:[d.id]}));
+ const members=differences.flatMap((d,index)=>{
+   if(d.field!=='tare_weight')return [d];
+   const boxes=['DEMU9803023','DEMU9803024','DEMU9803025','DEMU9803026','DEMU9803027','DEMU9803028'];
+   const rows=boxes.map(box=>({...d,id:d.id+':'+box,box,human:'已填写',human_fragments:[{text:'已填写',changed:true}]}));
+   groups[index]={...groups[index],boxes,difference_ids:rows.map(row=>row.id)};
+   return rows;
+ });
+ return {id:'result-'+r.id,state:'completed',created_at:r.created_at,coverage:{m:'已比较双方最新有效版本',vgm:s.scenario==='self'?'客户自行申报，本轮未保存':'已核对本轮 VGM'},version_ids:s.selfDeclared?['m-ai','m-human']:['m-ai','m-human','vgm-ai','vgm-human'],content_count:groups.length,normal_count:0,format_count:0,unresolved_count:0,differences:members,groups};
 }
 function query(q){
  let rows=samples.filter(s=>s.kind===q.source_kind&&(!q.source_key||s.group===q.source_key)).map(s=>row(s));
@@ -103,7 +111,7 @@ function endpoint(url,method,b){
  if(area==='quality'&&s){
   const result=eligibleResult(s,r)?comparison(s,r):null;
   if(sub==='compare')return result;
-  return {order_id:id,order_number:s.number,run_id:r?.id,versions:result?['ai','human'].map(role=>({id:'m-'+role,kind:'m',role})):[],history:[],field_labels:{},current:result};
+  return {order_id:id,order_number:s.number,run_id:r?.id,versions:result?result.version_ids.map(id=>({id,kind:id.split('-')[0],role:id.split('-')[1]})):[],history:[],field_labels:{},current:result};
  }
  throw Error('当前演示样本未配置此操作');
 }
@@ -124,7 +132,7 @@ document.addEventListener('click',event=>{
  const r=s.runs.find(r=>'result-'+r.id===parts.at(-1))||s.runs[0];
  let text,name;
  if(parts.includes('reports')){text=[s.number,'字段 | AI 测试单 | 人工正式单',...comparison(s,r).differences.map(d=>[d.title,d.ai,d.human].join(' | '))].join('\n');name='比较报告.txt';}
- else if(parts.includes('versions')){const human=parts.includes('m-human');text=s.number+' · M 单格式件\n'+comparison(s,r).differences.map(d=>d.title+'：'+(human?d.human:d.ai)).join('\n');name='格式件.txt';}
+ else if(parts.includes('versions')){const version=parts[parts.indexOf('versions')+1], [kind,role]=version.split('-');text=s.number+' · '+kind.toUpperCase()+' 单差异摘录\n'+comparison(s,r).differences.filter(d=>d.kind===kind).map(d=>(d.box?d.box+' ':'')+d.title+'：'+(role==='human'?d.human:d.ai)).join('\n');name=kind+'-差异摘录.txt';}
  else {
    const link=document.createElement('a');
    link.download=parts.at(-1)==='m'?s.attachment:s.mail;

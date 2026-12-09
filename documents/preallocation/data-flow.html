@@ -24,7 +24,7 @@ const dialog=document.querySelector('#detail'), paper=document.querySelector('#p
 const orders=window.preallocationOrders;
 orders.forEach(c=>selector.add(new Option(c.id+' · '+c.title,c.id)));
 const verificationLink=decodeURI(location.hash)==='#核实邮件';
-selector.value=verificationLink?'YP-TEST-007':'YP-TEST-006';
+selector.value=verificationLink?'YP-TEST-007':orders.find(c=>c.id===location.hash.slice(1))?.id||'YP-TEST-006';
 const esc=value=>String(value??'未提供').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const band=(title,body)=>'<section class="compare"><div class="title"><h2>'+esc(title)+'</h2></div>'+body+'</section>';
 const table=(headers,rows)=>'<div style="overflow-x:auto"><table><thead><tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';

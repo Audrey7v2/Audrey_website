@@ -518,7 +518,7 @@ window.preallocationOrders = [
       "航次": "航次"
     },
     "cutoff": "2029-05-20 15:00:00",
-    "title": "四版 BC 与实发附件",
+    "title": "对客 SO 与人工附件船名不同",
     "to": "booking6@example.invalid",
     "cc": "docs6@example.invalid",
     "reviewed": {
