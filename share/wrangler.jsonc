@@ -1,0 +1,15 @@
+{
+  "name": "audrey-portfolio-share",
+  "main": "worker.js",
+  "compatibility_date": "2026-06-01",
+  "build": { "command": "node build.mjs" },
+  "assets": {
+    "binding": "ASSETS",
+    "directory": ".generated/site",
+    "run_worker_first": true,
+    "html_handling": "none"
+  },
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "audrey-portfolio-media" }],
+  "durable_objects": { "bindings": [{ "name": "LINKS", "class_name": "ShareRegistry" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ShareRegistry"] }]
+}

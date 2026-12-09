@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>分享管理 · 作品集</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#202b30;font:16px/1.5 system-ui,sans-serif;background:#fafafa}main{max-width:800px;padding:36px 20px;margin:auto}h1{font-size:26px}form,li,header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}form{padding:16px 0;border-block:1px solid #d6dbdc}input,button{font:inherit;padding:7px 10px;border:1px solid #b6c1c1;background:white;border-radius:4px}input{min-width:0;flex:1}button{cursor:pointer}form button{background:#185c53;color:white}ul{padding:0}li{padding:14px 0;border-bottom:1px solid #d6dbdc}li div{margin-right:auto;overflow-wrap:anywhere}small{display:block;color:#586365}button:disabled{opacity:.45}
+</style><main><header><h1>作品集分享管理</h1><button id="all" disabled>全部停用</button></header>
+<form><label for="label">分享备注</label><input id="label" placeholder="例如：A 公司面试" required maxlength="100"><button>创建链接</button></form>
+<p role="status"></p><ul></ul></main><script>
+const form = document.querySelector('form'), list = document.querySelector('ul'), statusLine = document.querySelector('[role=status]');
+const label = document.querySelector('#label'), all = document.querySelector('#all');
+async function request(data) {
+  const res = await fetch('/admin/links', data ? {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)} : {});
+  if (!res.ok) throw Error('请求失败，请刷新后重试（' + res.status + '）');
+  if (!data) return res.json();
+}
+function action(text, fn) {
+  const button = document.createElement('button');
+  button.textContent = text;
+  button.onclick = () => attempt(fn,button);
+  return button;
+}
+async function attempt(fn,button) {
+  button.disabled = true;
+  try { await fn(); } catch(e) { statusLine.textContent = e.message; } finally { button.disabled = false; }
+}
+async function refresh() {
+  const rows = await request();
+  list.replaceChildren();
+  all.disabled = !rows.some(r => r.active);
+  for (const r of rows) {
+    const item = document.createElement('li'), details = document.createElement('div'), date = document.createElement('small');
+    details.textContent = r.label;
+    date.textContent = new Date(r.created).toLocaleString() + (r.active ? ' · 可访问' : ' · 已停用');
+    details.append(date); item.append(details);
+    if (r.active) {
+      const url = new URL('/s/' + r.token + '/', location.origin).href;
+      item.append(action('复制链接',async () => { await navigator.clipboard.writeText(url); statusLine.textContent = '已复制 ' + r.label + ' 的分享链接'; }),
+        action('停用',async () => { if(confirm('停用“' + r.label + '”的分享链接？')) { await request({action:'revoke',token:r.token}); await refresh(); statusLine.textContent='已停用'; } }));
+    }
+    list.append(item);
+  }
+  if (!rows.length) statusLine.textContent = '暂无分享链接';
+}
+form.onsubmit = e => { e.preventDefault(); attempt(async () => { await request({action:'create',label:label.value}); label.value=''; await refresh(); statusLine.textContent='已创建分享链接'; },form.querySelector('button')); };
+all.onclick = async () => { if (confirm('停用所有现有链接？转发的链接也会失效。')) { try { await request({action:'revokeAll'}); await refresh(); statusLine.textContent='已全部停用'; } catch(e) { statusLine.textContent=e.message; } } };
+refresh().catch(e => statusLine.textContent=e.message);
+</script></html>
